@@ -1,5 +1,5 @@
 import type { WikipediaSummary } from '../api/wikipedia';
-import { formatEventDate } from '../timeline/format';
+import { formatWhen } from '../timeline/format';
 import type { TimelineEvent } from '../timeline/types';
 
 export interface DetailPanelOptions {
@@ -46,10 +46,7 @@ export function createDetailPanel(root: HTMLElement, options: DetailPanelOptions
     const meta = el('p', 'meta');
     const dot = el('span', 'dot');
     dot.style.background = `var(--c-${event.category})`;
-    meta.append(
-      dot,
-      `${capitalise(event.category)} · ${formatEventDate(event.start, event.precision)}`,
-    );
+    meta.append(dot, `${capitalise(event.category)} · ${formatWhen(event)}`);
 
     const significance = el('div', 'sig');
     significance.setAttribute('aria-label', `Significance ${event.significance} of 5`);

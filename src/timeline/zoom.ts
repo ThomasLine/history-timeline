@@ -1,18 +1,44 @@
 import type { TimeRange } from './detail';
-import { TIME_MAX, TIME_MIN } from './scale';
+import { MIN_SPAN, TIME_MAX, TIME_MIN } from './scale';
 import type { Significance, TimelineEvent } from './types';
 
 /**
- * How many years to show around an event for "Zoom to this". Each span is
+ * How many years to show around a point event for "Zoom to this". Each span is
  * narrow enough that the event passes the level-of-detail filter (DESIGN.md §4):
  * e.g. significance 3 needs ≤ 500 years, so 100 years leaves room for context.
  */
 const ZOOM_SPAN: Record<Significance, number> = { 5: 400, 4: 200, 3: 100, 2: 40, 1: 10 };
 
-/** The time range to show for an event, centred on it and kept inside the timeline. */
+/** The widest view in which an event of each significance still passes the filter. */
+const MAX_VISIBLE_SPAN: Record<Significance, number> = {
+  5: TIME_MAX - TIME_MIN,
+  4: 2000,
+  3: 500,
+  2: 100,
+  1: 20,
+};
+
+/**
+ * The time range to show for an event, kept inside the timeline.
+ *
+ * Points: a fixed span by significance, centred on the event.
+ * Periods: the whole period plus 15% on each side, but never wider than the
+ * level-of-detail filter allows for its significance. A long, minor period
+ * (the Han dynasty: 422 years, significance 3) is then shown in part rather
+ * than not at all.
+ */
 export function zoomRangeFor(event: TimelineEvent): TimeRange {
-  const span = ZOOM_SPAN[event.significance];
-  const centre = event.end === null ? event.start : (event.start + event.end) / 2;
+  let span: number;
+  let centre: number;
+  if (event.end === null) {
+    span = ZOOM_SPAN[event.significance];
+    centre = event.start;
+  } else {
+    const duration = event.end - event.start;
+    span = Math.min(duration * 1.3, MAX_VISIBLE_SPAN[event.significance]);
+    span = Math.max(span, MIN_SPAN);
+    centre = (event.start + event.end) / 2;
+  }
   // Shift the window back inside the timeline if it would stick out at either end.
   const start = Math.min(Math.max(centre - span / 2, TIME_MIN), TIME_MAX - span);
   return { start, end: start + span };

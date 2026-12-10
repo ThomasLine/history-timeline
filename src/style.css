@@ -151,6 +151,46 @@ h1 {
   opacity: 1;
 }
 
+/* --- Period bands --- */
+.band {
+  cursor: pointer;
+  outline: none;
+}
+
+.band .bar {
+  opacity: 0.85;
+}
+
+.band:hover .bar,
+.band.sel .bar {
+  opacity: 1;
+}
+
+.band.sel .bar,
+.band:focus-visible .bar {
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+
+.band:focus-visible .bar {
+  stroke-dasharray: 4 3;
+}
+
+/* A label inside the band is light text on the category colour, without the halo. */
+#timeline .band-label.inside {
+  fill: var(--bg);
+  stroke: none;
+}
+
+.band-label.outside {
+  fill: var(--ink);
+}
+
+.band:hover .band-label.outside,
+.band.sel .band-label.outside {
+  fill: var(--accent);
+}
+
 /* Keyboard focus: an outline around the hit box, only when using the keyboard. */
 .event:focus-visible .hit {
   stroke: var(--accent);

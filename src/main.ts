@@ -2,6 +2,7 @@ import { scaleLinear } from 'd3-scale';
 import { select } from 'd3-selection';
 import { zoom, zoomIdentity, type ZoomTransform } from 'd3-zoom';
 import rawEvents from '../data/events.json';
+import { DEFAULT_BAND_LAYOUT, layoutBands } from './timeline/bands';
 import { filterByDetail, minSignificance } from './timeline/detail';
 import { validateEvents } from './timeline/events';
 import { formatYear } from './timeline/format';
@@ -16,9 +17,10 @@ import { createDetailPanel } from './ui/panel';
 import './style.css';
 
 const events = validateEvents(rawEvents);
-// Periods are drawn as bands in M4; until then only point events are shown.
+// Points get labels above the axis, periods get bands below it.
 const pointEvents = events.filter((e) => e.end === null);
-const { measure, clearCache } = createCanvasMeasurer();
+const periods = events.filter((e) => e.end !== null);
+const { measure, measureBand, clearCache } = createCanvasMeasurer();
 
 const figure = document.querySelector<HTMLElement>('#figure')!;
 const rangeLabel = document.querySelector<HTMLElement>('#range')!;
@@ -72,17 +74,28 @@ function draw(): void {
   const geo = geometry(height);
 
   // Level of detail (docs/DESIGN.md §4): filter by significance, then resolve collisions.
-  const candidates = filterByDetail(pointEvents, { start, end });
-  const labels = layoutLabels(candidates, x, measure, { ...DEFAULT_LAYOUT, width, rows: geo.rows });
+  // Points and periods go through the same filter, then each gets its own layout.
+  const range = { start, end };
+  const labels = layoutLabels(filterByDetail(pointEvents, range), x, measure, {
+    ...DEFAULT_LAYOUT,
+    width,
+    rows: geo.rows,
+  });
+  const bands = layoutBands(filterByDetail(periods, range), x, measureBand, {
+    ...DEFAULT_BAND_LAYOUT,
+    width,
+    rows: geo.bandRows,
+  });
   renderTimeline(
     { svg, x, width, height, selectedId: selected?.id ?? null, onSelect: selectEvent },
     geo,
     labels,
+    bands,
   );
 
   const span = end - start;
   rangeLabel.textContent = `${formatYear(start)} – ${formatYear(end)} · ${Math.round(span).toLocaleString('en')} years`;
-  statusLabel.textContent = `Min. significance ${minSignificance(span)} · Showing ${labels.length} of ${pointEvents.length}`;
+  statusLabel.textContent = `Min. significance ${minSignificance(span)} · Showing ${labels.length + bands.length} of ${events.length}`;
 }
 
 function resize(): void {

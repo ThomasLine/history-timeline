@@ -20,26 +20,39 @@ export const LABEL_FONTS: Record<Significance, LabelFont> = {
 
 export const LABEL_FONT_FAMILY = "'Libre Caslon Text', Georgia, serif";
 
+/** Period bands use the UI font, one size for all, so labels fit inside a 22 px band. */
+export const BAND_FONT: LabelFont = { size: 13, weight: 600 };
+export const BAND_FONT_FAMILY = "'Source Sans 3', system-ui, sans-serif";
+
 /**
  * Measure label widths with an off-screen canvas. Measuring is fairly slow
  * and happens on every zoom step, so results are cached per font and title.
  * Call `clearCache()` when web fonts finish loading: widths change then.
  */
-export function createCanvasMeasurer(): { measure: MeasureLabel; clearCache: () => void } {
+export function createCanvasMeasurer(): {
+  measure: MeasureLabel;
+  measureBand: MeasureLabel;
+  clearCache: () => void;
+} {
   const context = document.createElement('canvas').getContext('2d')!;
   const cache = new Map<string, number>();
 
-  const measure: MeasureLabel = (event) => {
-    const font = LABEL_FONTS[event.significance];
-    const key = `${font.weight} ${font.size} ${event.title}`;
+  function measureText(text: string, font: LabelFont, family: string): number {
+    const css = `${font.weight} ${font.size}px ${family}`;
+    const key = `${css}|${text}`;
     let width = cache.get(key);
     if (width === undefined) {
-      context.font = `${font.weight} ${font.size}px ${LABEL_FONT_FAMILY}`;
-      width = context.measureText(event.title).width;
+      context.font = css;
+      width = context.measureText(text).width;
       cache.set(key, width);
     }
     return width;
-  };
+  }
 
-  return { measure, clearCache: () => cache.clear() };
+  return {
+    measure: (event) =>
+      measureText(event.title, LABEL_FONTS[event.significance], LABEL_FONT_FAMILY),
+    measureBand: (event) => measureText(event.title, BAND_FONT, BAND_FONT_FAMILY),
+    clearCache: () => cache.clear(),
+  };
 }

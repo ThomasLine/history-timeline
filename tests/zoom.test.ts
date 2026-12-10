@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { scaleLinear } from 'd3-scale';
 import { zoomIdentity } from 'd3-zoom';
+import rawEvents from '../data/events.json';
 import { filterByDetail } from '../src/timeline/detail';
+import { validateEvents } from '../src/timeline/events';
 import { TIME_MAX, TIME_MIN } from '../src/timeline/scale';
 import { transformForRange, zoomRangeFor } from '../src/timeline/zoom';
 import { makeEvent } from './helpers';
@@ -15,6 +17,24 @@ describe('zoomRangeFor', () => {
   it('centres the range on the middle of a period', () => {
     const range = zoomRangeFor(makeEvent({ id: 'a', start: 1900, end: 1950, significance: 3 }));
     expect((range.start + range.end) / 2).toBe(1925);
+  });
+
+  it('shows a whole period with some space around it', () => {
+    const range = zoomRangeFor(makeEvent({ id: 'a', start: 1900, end: 2000, significance: 4 }));
+    expect(range.start).toBeCloseTo(1885);
+    expect(range.end).toBeCloseTo(2015);
+  });
+
+  it('caps a long, minor period at the widest span its significance allows', () => {
+    // 422 years × 1.3 would be 549 years, but significance 3 is only shown up to 500.
+    const range = zoomRangeFor(makeEvent({ id: 'han', start: -202, end: 220, significance: 3 }));
+    expect(range.end - range.start).toBe(500);
+  });
+
+  it('leaves every event in the dataset visible after zooming to it', () => {
+    for (const event of validateEvents(rawEvents)) {
+      expect(filterByDetail([event], zoomRangeFor(event)), event.id).toEqual([event]);
+    }
   });
 
   it('keeps the range inside the timeline', () => {

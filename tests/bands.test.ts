@@ -59,8 +59,16 @@ describe('layoutBands', () => {
     });
   });
 
-  it('drops the label when it would run off the right edge', () => {
-    expect(summary([period('a', 980, 995)])).toEqual({ a: '0:none' });
+  it('puts the label before the band when it would run off the right edge', () => {
+    const [band] = layout([period('a', 980, 995)]);
+    expect(band!.label).toBe('outside');
+    expect(band!.labelX).toBe(930); // 50 px label ending where the band starts
+  });
+
+  it('drops the label when neither side has room', () => {
+    // A 50 px screen: the 50 px label fits neither after the band (20 + 50 > 50)
+    // nor before it (10 − 50 < 0), and the 10 px band is too narrow to hold it.
+    expect(summary([period('a', 10, 20)], { width: 50 })).toEqual({ a: '0:none' });
   });
 
   it('hides a period when every row is full', () => {

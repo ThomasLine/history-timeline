@@ -74,18 +74,35 @@ export function layoutBands(
     const visibleRight = Math.min(x2, width);
 
     // Try the options in order of preference; the first that fits in some row wins.
-    const attempts: { label: BandLabel; right: number; labelX: number }[] = [];
+    // `left`/`right` is the space the band plus its label takes up in the row.
+    const attempts: { label: BandLabel; left: number; right: number; labelX: number }[] = [];
     if (visibleRight - visibleLeft >= labelWidth) {
-      attempts.push({ label: 'inside', right: x2, labelX: visibleLeft + labelPadding });
-    } else if (x2 + labelWidth <= width) {
-      attempts.push({ label: 'outside', right: x2 + labelWidth, labelX: x2 + labelPadding / 2 });
+      attempts.push({ label: 'inside', left: x1, right: x2, labelX: visibleLeft + labelPadding });
+    } else {
+      // Label after the band, or before it near the right edge of the screen.
+      if (x2 + labelWidth <= width) {
+        attempts.push({
+          label: 'outside',
+          left: x1,
+          right: x2 + labelWidth,
+          labelX: x2 + labelPadding / 2,
+        });
+      }
+      if (x1 - labelWidth >= 0) {
+        attempts.push({
+          label: 'outside',
+          left: x1 - labelWidth,
+          right: x2,
+          labelX: x1 - labelWidth + labelPadding / 2,
+        });
+      }
     }
-    attempts.push({ label: 'none', right: x2, labelX: x2 });
+    attempts.push({ label: 'none', left: x1, right: x2, labelX: x2 });
 
     for (const attempt of attempts) {
-      const row = taken.findIndex((_, r) => isFree(r, x1, attempt.right));
+      const row = taken.findIndex((_, r) => isFree(r, attempt.left, attempt.right));
       if (row === -1) continue;
-      taken[row]!.push([x1, attempt.right]);
+      taken[row]!.push([attempt.left, attempt.right]);
       placed.push({ event, x1, x2, row, label: attempt.label, labelX: attempt.labelX });
       break;
     }
