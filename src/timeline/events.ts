@@ -50,6 +50,10 @@ export function validateEvents(data: unknown): TimelineEvent[] {
     if (e.wikipedia !== null && typeof e.wikipedia !== 'string') {
       fail('wikipedia must be string or null');
     }
+    // Every Wikipedia article has a Wikidata item; `npm run data:check -- --write` fills it in.
+    if (e.wikipedia !== null && e.wikidata === null) {
+      fail('wikidata is missing; run "npm run data:check -- --write"');
+    }
     if (!Array.isArray(e.sources) || e.sources.length === 0) fail('needs at least one source');
     for (const s of e.sources as unknown[]) {
       const src = s as Record<string, unknown>;

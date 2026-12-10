@@ -68,7 +68,7 @@ describe('validateEvents', () => {
   });
 
   it('rejects a Wikipedia source that points at another article than `wikipedia`', () => {
-    const event = { ...valid, wikipedia: 'Magna_Carta' };
+    const event = { ...valid, wikipedia: 'Magna_Carta', wikidata: 'Q12' };
     expect(() => validateEvents([event])).toThrow('does not match');
   });
 
@@ -76,11 +76,17 @@ describe('validateEvents', () => {
     const event = {
       ...valid,
       wikipedia: "Qin's_wars_of_unification",
+      wikidata: 'Q1',
       sources: [
         { name: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Qin%27s_wars_of_unification' },
       ],
     };
     expect(validateEvents([event])).toHaveLength(1);
+  });
+
+  it('requires a Wikidata id when the event has a Wikipedia article', () => {
+    expect(() => validateEvents([{ ...valid, wikipedia: 'Test' }])).toThrow('wikidata is missing');
+    expect(validateEvents([{ ...valid, wikipedia: 'Test', wikidata: 'Q1' }])).toHaveLength(1);
   });
 
   it('rejects a malformed Wikidata id', () => {
