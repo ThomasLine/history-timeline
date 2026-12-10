@@ -39,9 +39,17 @@ export function zoomRangeFor(event: TimelineEvent): TimeRange {
     span = Math.max(span, MIN_SPAN);
     centre = (event.start + event.end) / 2;
   }
-  // Shift the window back inside the timeline if it would stick out at either end.
-  const start = Math.min(Math.max(centre - span / 2, TIME_MIN), TIME_MAX - span);
-  return { start, end: start + span };
+  return centredRange(centre, span);
+}
+
+/**
+ * A range `span` years wide around `centre`, shifted back inside the timeline if it
+ * would stick out at either end (and cut to the timeline if it is wider than all of it).
+ */
+export function centredRange(centre: number, span: number): TimeRange {
+  const width = Math.min(span, TIME_MAX - TIME_MIN);
+  const start = Math.min(Math.max(centre - width / 2, TIME_MIN), TIME_MAX - width);
+  return { start, end: start + width };
 }
 
 /** Slow start, fast middle, slow end: t in 0..1 → 0..1. */

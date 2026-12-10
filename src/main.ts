@@ -11,10 +11,17 @@ import { createCanvasMeasurer } from './timeline/measure.ts';
 import { geometry, renderTimeline } from './timeline/render.ts';
 import { MAX_ZOOM, TIME_MAX, TIME_MIN } from './timeline/scale.ts';
 import type { TimelineEvent } from './timeline/types.ts';
-import { easeInOut, interpolateRange, transformForRange, zoomRangeFor } from './timeline/zoom.ts';
+import {
+  centredRange,
+  easeInOut,
+  interpolateRange,
+  transformForRange,
+  zoomRangeFor,
+} from './timeline/zoom.ts';
 import { createWikipediaClient } from './api/wikipedia.ts';
 import { createDetailPanel } from './ui/panel.ts';
 import { createEraButtons } from './ui/eras.ts';
+import { createOverview } from './ui/overview.ts';
 import { ERAS } from './timeline/eras.ts';
 import './style.css';
 
@@ -49,6 +56,18 @@ const panel = createDetailPanel(document.querySelector<HTMLElement>('#panel')!, 
 
 const eraButtons = createEraButtons(document.querySelector<HTMLElement>('#eras')!, ERAS, (era) =>
   animateTo(era),
+);
+
+// Clicking or dragging the overview keeps the zoom level and moves the view there.
+// No animation: while dragging, the view should follow the pointer directly.
+const overview = createOverview(
+  document.querySelector<HTMLElement>('#overview')!,
+  events,
+  (year) => {
+    stopAnimation();
+    const { start, end } = currentRange();
+    showRange(centredRange(year, end - start));
+  },
 );
 
 function selectEvent(event: TimelineEvent | null): void {
@@ -148,6 +167,7 @@ function draw(): void {
   const span = end - start;
   rangeLabel.textContent = `${formatYear(start)} – ${formatYear(end)} · ${Math.round(span).toLocaleString('en')} years`;
   eraButtons.update(range);
+  overview.update(range);
   statusLabel.textContent = `Min. significance ${minSignificance(span)} · Showing ${labels.length + bands.length} of ${events.length}`;
 }
 
