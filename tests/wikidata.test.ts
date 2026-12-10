@@ -129,8 +129,29 @@ describe('createWikidataClient', () => {
     expect((init.headers as Record<string, string>)['User-Agent']).toMatch(/^HistoryTimeline/);
   });
 
-  it('throws on an HTTP error', async () => {
-    const client = createWikidataClient(vi.fn(async () => new Response('', { status: 503 })));
-    await expect(client.getEntities(['Q1'])).rejects.toThrow('503');
+  it('throws on an HTTP error that is not worth retrying', async () => {
+    const fetchFn = vi.fn(async () => new Response('', { status: 404 }));
+    const client = createWikidataClient(fetchFn);
+    await expect(client.getEntities(['Q1'])).rejects.toThrow('404');
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+  });
+
+  it('waits as Retry-After asks and retries after "too many requests"', async () => {
+    const fetchFn = vi
+      .fn()
+      .mockResolvedValueOnce(new Response('', { status: 429, headers: { 'Retry-After': '2' } }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ entities: { Q1: { id: 'Q1' } } })));
+    const wait = vi.fn(async () => {});
+    const result = await createWikidataClient(fetchFn, wait).getEntities(['Q1']);
+    expect(wait).toHaveBeenCalledWith(2000);
+    expect(result).toHaveLength(1);
+  });
+
+  it('gives up after 3 retries', async () => {
+    const fetchFn = vi.fn(async () => new Response('', { status: 503 }));
+    const wait = vi.fn(async () => {});
+    await expect(createWikidataClient(fetchFn, wait).getEntities(['Q1'])).rejects.toThrow('503');
+    expect(fetchFn).toHaveBeenCalledTimes(4);
+    expect(wait).toHaveBeenCalledWith(5000);
   });
 });

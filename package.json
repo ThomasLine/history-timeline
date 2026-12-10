@@ -11,7 +11,8 @@
     "test:watch": "vitest",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "data:check": "node scripts/check-data.ts"
+    "data:check": "node scripts/check-data.ts",
+    "data:suggest": "node scripts/suggest-events.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

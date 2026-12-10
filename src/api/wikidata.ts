@@ -6,6 +6,7 @@ import type { Precision } from '../timeline/types.ts';
 
 const WIKIPEDIA_API = 'https://en.wikipedia.org/w/api.php';
 const WIKIDATA_API = 'https://www.wikidata.org/w/api.php';
+const SPARQL_API = 'https://query.wikidata.org/sparql';
 /** The APIs accept at most 50 titles or ids per request. */
 export const BATCH_SIZE = 50;
 
@@ -163,19 +164,37 @@ export interface WikidataEntity {
  *
  * Wikimedia asks automated clients to name themselves in a User-Agent header. The name
  * is generic on purpose: it says what the tool is, not who runs it.
- * Requests are sent one at a time, which keeps us well within Wikimedia's limits.
+ *
+ * Requests are sent one at a time. If the server says "too many requests" (429) or "busy"
+ * (503), the client waits as long as the Retry-After header asks (or 5 s) and tries again,
+ * up to 3 times. `wait` is passed in so tests don't have to sleep.
  */
-export function createWikidataClient(fetchFn: typeof fetch = fetch.bind(globalThis)) {
+export function createWikidataClient(
+  fetchFn: typeof fetch = fetch.bind(globalThis),
+  wait: (ms: number) => Promise<void> = (ms) => new Promise((done) => setTimeout(done, ms)),
+) {
   const headers = { 'User-Agent': 'HistoryTimeline/0.1 (learning project; data script)' };
+  const RETRIES = 3;
 
-  async function getJson(base: string, params: Record<string, string>): Promise<unknown> {
+  async function request(url: URL): Promise<unknown> {
+    for (let attempt = 0; ; attempt++) {
+      const response = await fetchFn(url, { headers });
+      if (response.ok) return response.json();
+      const retryable = response.status === 429 || response.status === 503;
+      if (!retryable || attempt >= RETRIES) {
+        throw new Error(`${url.host} returned ${response.status}`);
+      }
+      const seconds = Number(response.headers.get('Retry-After')) || 5;
+      await wait(seconds * 1000);
+    }
+  }
+
+  function getJson(base: string, params: Record<string, string>): Promise<unknown> {
     const url = new URL(base);
     for (const [key, value] of Object.entries({ format: 'json', formatversion: '2', ...params })) {
       url.searchParams.set(key, value);
     }
-    const response = await fetchFn(url, { headers });
-    if (!response.ok) throw new Error(`${url.host} returned ${response.status}`);
-    return response.json();
+    return request(url);
   }
 
   return {
@@ -193,6 +212,21 @@ export function createWikidataClient(fetchFn: typeof fetch = fetch.bind(globalTh
         results.push(...parseTitleLookup(group, response as PagepropsResponse));
       }
       return results;
+    },
+
+    /**
+     * Run a SPARQL query on the Wikidata Query Service and return the result rows.
+     * Use it to *find* items only: its dates are converted to the Gregorian calendar with
+     * a year 0, so read dates from getEntities instead.
+     */
+    async sparql(query: string): Promise<Record<string, { value: string }>[]> {
+      const url = new URL(SPARQL_API);
+      url.searchParams.set('format', 'json');
+      url.searchParams.set('query', query);
+      const data = (await request(url)) as {
+        results?: { bindings?: Record<string, { value: string }>[] };
+      };
+      return data.results?.bindings ?? [];
     },
 
     /** Fetch Wikidata entities (claims and sitelinks) by id. */
