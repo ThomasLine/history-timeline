@@ -9,6 +9,7 @@ import { DEFAULT_LAYOUT, layoutLabels } from './timeline/layout';
 import { createCanvasMeasurer } from './timeline/measure';
 import { geometry, renderTimeline } from './timeline/render';
 import { MAX_ZOOM, TIME_MAX, TIME_MIN } from './timeline/scale';
+import type { TimelineEvent } from './timeline/types';
 import './style.css';
 
 const events = validateEvents(rawEvents);
@@ -30,6 +31,12 @@ const baseX = scaleLinear().domain([TIME_MIN, TIME_MAX]);
 let transform: ZoomTransform = zoomIdentity;
 let width = 0;
 let height = 0;
+let selected: TimelineEvent | null = null;
+
+function selectEvent(event: TimelineEvent | null): void {
+  selected = event;
+  draw();
+}
 
 const zoomBehavior = zoom<SVGSVGElement, unknown>()
   // From all of history (k = 1) down to MIN_SPAN years.
@@ -48,7 +55,11 @@ function draw(): void {
   // Level of detail (docs/DESIGN.md §4): filter by significance, then resolve collisions.
   const candidates = filterByDetail(pointEvents, { start, end });
   const labels = layoutLabels(candidates, x, measure, { ...DEFAULT_LAYOUT, width, rows: geo.rows });
-  renderTimeline({ svg, x, width, height }, geo, labels);
+  renderTimeline(
+    { svg, x, width, height, selectedId: selected?.id ?? null, onSelect: selectEvent },
+    geo,
+    labels,
+  );
 
   const span = end - start;
   rangeLabel.textContent = `${formatYear(start)} – ${formatYear(end)} · ${Math.round(span).toLocaleString('en')} years`;

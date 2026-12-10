@@ -119,6 +119,44 @@ h1 {
   fill: var(--mute);
 }
 
+/* --- Selecting events --- */
+.event {
+  cursor: pointer;
+  outline: none;
+}
+
+.hit {
+  fill: transparent;
+}
+
+.ring {
+  fill: none;
+  stroke: none;
+}
+
+.event:hover .label,
+.event:focus-visible .label,
+.event.sel .label {
+  fill: var(--accent);
+}
+
+.event.sel .ring {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.event.sel .stem {
+  stroke: var(--accent);
+  opacity: 1;
+}
+
+/* Keyboard focus: an outline around the hit box, only when using the keyboard. */
+.event:focus-visible .hit {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+
 .hint {
   position: absolute;
   left: 16px;

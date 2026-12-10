@@ -1,8 +1,10 @@
 import type { ScaleLinear } from 'd3-scale';
 import type { Selection } from 'd3-selection';
 import type { PlacedLabel } from './layout';
+import { formatEventDate } from './format';
 import { LABEL_FONT_FAMILY, LABEL_FONTS } from './measure';
 import { axisTicks } from './scale';
+import type { TimelineEvent } from './types';
 
 export interface TimelineView {
   svg: Selection<SVGSVGElement, unknown, null, undefined>;
@@ -10,6 +12,10 @@ export interface TimelineView {
   x: ScaleLinear<number, number>;
   width: number;
   height: number;
+  /** The id of the selected event, if any. */
+  selectedId: string | null;
+  /** Called when the user clicks an event or presses Enter/Space on it. */
+  onSelect: (event: TimelineEvent) => void;
 }
 
 /** Vertical layout of the timeline: where the axis is and where label rows go. */
@@ -80,22 +86,51 @@ export function renderTimeline(view: TimelineView, geo: Geometry, labels: Placed
     .selectAll<SVGGElement, PlacedLabel>('g.event')
     .data(labels, (p) => p.event.id)
     .join((enter) => {
-      const g = enter.append('g');
+      // Each event behaves like a button: focusable with Tab, announced by screen readers.
+      const g = enter.append('g').attr('tabindex', 0).attr('role', 'button');
+      g.append('rect').attr('class', 'hit');
       g.append('line').attr('class', 'stem');
-      g.append('circle');
+      g.append('circle').attr('class', 'ring');
+      g.append('circle').attr('class', 'dot');
       g.append('text').attr('class', 'label');
       return g;
     });
 
   groups
-    .attr('class', (p) => `event s${p.event.significance}`)
-    .attr('transform', (p) => `translate(${p.x},${axisY})`);
+    .attr(
+      'class',
+      (p) => `event s${p.event.significance}${p.event.id === view.selectedId ? ' sel' : ''}`,
+    )
+    .attr('transform', (p) => `translate(${p.x},${axisY})`)
+    .attr('aria-pressed', (p) => p.event.id === view.selectedId)
+    .attr(
+      'aria-label',
+      (p) => `${p.event.title}, ${formatEventDate(p.event.start, p.event.precision)}`,
+    )
+    // d3-zoom swallows the click that ends a drag, so panning never selects anything.
+    .on('click', (_, p) => view.onSelect(p.event))
+    .on('keydown', (ev: KeyboardEvent, p) => {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        view.onSelect(p.event);
+      }
+    });
+  // An invisible box around the label text, so the whole label is clickable, not
+  // just the letters. It must stay within the label's own row (rows are 28 px apart)
+  // and gap (8 px), or it would cover a neighbouring label and steal its clicks.
+  groups
+    .select('.hit')
+    .attr('x', (p) => p.labelX - p.x - 4)
+    .attr('y', (p) => rowY(p.row) - axisY - 19)
+    .attr('width', (p) => p.labelWidth + 8)
+    .attr('height', 25);
   groups
     .select('.stem')
     .attr('y1', 0)
     .attr('y2', (p) => rowY(p.row) - axisY + 5);
+  groups.select('.ring').attr('r', (p) => 6 + p.event.significance);
   groups
-    .select('circle')
+    .select('.dot')
     .attr('r', (p) => 2 + p.event.significance)
     .style('fill', (p) => `var(--c-${p.event.category})`);
   groups
