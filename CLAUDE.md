@@ -26,6 +26,7 @@ Record architectural decisions in `docs/decisions/` (one short markdown file per
 - `npm run dev`: start dev server
 - `npm test`: run tests
 - `npm run lint`: lint
+- `npm run format`: format all files with Prettier
 - `npm run build`: production build
 
 ## Project structure
