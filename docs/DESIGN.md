@@ -156,5 +156,5 @@ horizontal timeline always gets the full screen width:
 
 - [ ] Months on the axis and zooming down to ~1 month (§5): the view stops at 2 years today.
 - [ ] Typo-tolerant search (decision 0009).
-- [ ] Hosting: put the app on the web (e.g. GitHub Pages) so links can be shared
-      (decision 0010).
+- [x] Hosting: on GitHub Pages at https://thomasline.github.io/history-timeline/,
+      deployed by GitHub Actions on every push to `main` (M10, decision 0011).
