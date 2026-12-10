@@ -86,7 +86,8 @@ look empty. Done in M5: see `docs/significance.md` for the scale and
 Validated in the clickable prototype (v2). Everything is stacked vertically, so the
 horizontal timeline always gets the full screen width:
 
-1. **Top bar:** title, zoom-level indicator (visible range + significance ladder), help.
+1. **Top bar:** title, zoom-level indicator (visible range + significance ladder), help,
+   and a search box for events or a year (M8, decision 0009).
 2. **Timeline:** fills the remaining height. Point events above the axis, periods as
    bands below it.
 3. **Navigation strip:** era shortcuts (Ancient world, Classical, Middle Ages, Early modern,
@@ -99,7 +100,8 @@ horizontal timeline always gets the full screen width:
 - **Drag:** pan. **Pinch:** zoom on touch screens.
 - **Click an event or a band:** show it in the detail strip.
 - **Double-click empty space:** zoom in there.
-- **Keyboard:** + / − zoom, arrow keys pan, 0 shows everything, Esc clears selection.
+- **Keyboard:** + / − zoom, arrow keys pan, 0 shows everything, / searches, Esc clears
+  selection.
 - Labels are pushed inward so they never leave the screen edge.
 - **Axis labels** adapt to zoom: millennia → centuries → decades → years → months.
 - Zoom limits: from the whole range down to about 1 month.
@@ -151,4 +153,4 @@ horizontal timeline always gets the full screen width:
 ## 10. Open questions
 
 - [ ] Months on the axis and zooming down to ~1 month (§5): the view stops at 2 years today.
-- [ ] Search / jump to year?
+- [ ] Typo-tolerant search and shareable links to a view (`#1066`); see decision 0009.
