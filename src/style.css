@@ -1,0 +1,19 @@
+/* Museum style, see docs/DESIGN.md §9. Fonts are added in M1. */
+:root {
+  --bg: #ece6dc;
+  --ink: #20282b;
+  --accent: #1f6f78;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  margin: 0 0 8px;
+}
