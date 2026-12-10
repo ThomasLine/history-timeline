@@ -4,9 +4,26 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>History timeline</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
-    <div id="app"></div>
+    <header class="bar">
+      <h1>History timeline</h1>
+      <p class="range" id="range" aria-live="polite"></p>
+    </header>
+    <main class="figure" id="figure">
+      <svg id="timeline" role="img" aria-label="World history timeline">
+        <g class="ticks"></g>
+        <line class="axis"></line>
+        <g class="events"></g>
+      </svg>
+      <p class="hint">Scroll to zoom · drag to pan</p>
+    </main>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
