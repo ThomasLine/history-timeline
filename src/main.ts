@@ -2,16 +2,23 @@ import { scaleLinear } from 'd3-scale';
 import { select } from 'd3-selection';
 import { zoom, zoomIdentity, type ZoomTransform } from 'd3-zoom';
 import rawEvents from '../data/events.json';
+import { filterByDetail, minSignificance } from './timeline/detail';
 import { validateEvents } from './timeline/events';
 import { formatYear } from './timeline/format';
-import { renderTimeline } from './timeline/render';
+import { DEFAULT_LAYOUT, layoutLabels } from './timeline/layout';
+import { createCanvasMeasurer } from './timeline/measure';
+import { geometry, renderTimeline } from './timeline/render';
 import { MAX_ZOOM, TIME_MAX, TIME_MIN } from './timeline/scale';
 import './style.css';
 
 const events = validateEvents(rawEvents);
+// Periods are drawn as bands in M4; until then only point events are shown.
+const pointEvents = events.filter((e) => e.end === null);
+const { measure, clearCache } = createCanvasMeasurer();
 
 const figure = document.querySelector<HTMLElement>('#figure')!;
 const rangeLabel = document.querySelector<HTMLElement>('#range')!;
+const statusLabel = document.querySelector<HTMLElement>('#status')!;
 const svgElement = document.querySelector<SVGSVGElement>('#timeline')!;
 const svg = select(svgElement);
 
@@ -35,11 +42,17 @@ const zoomBehavior = zoom<SVGSVGElement, unknown>()
 function draw(): void {
   if (width === 0) return;
   const x = transform.rescaleX(baseX);
-  renderTimeline({ svg, x, width, height }, events);
-
   const [start, end] = x.domain() as [number, number];
+  const geo = geometry(height);
+
+  // Level of detail (docs/DESIGN.md §4): filter by significance, then resolve collisions.
+  const candidates = filterByDetail(pointEvents, { start, end });
+  const labels = layoutLabels(candidates, x, measure, { ...DEFAULT_LAYOUT, width, rows: geo.rows });
+  renderTimeline({ svg, x, width, height }, geo, labels);
+
   const span = end - start;
   rangeLabel.textContent = `${formatYear(start)} – ${formatYear(end)} · ${Math.round(span).toLocaleString('en')} years`;
+  statusLabel.textContent = `Min. significance ${minSignificance(span)} · Showing ${labels.length} of ${pointEvents.length}`;
 }
 
 function resize(): void {
@@ -63,3 +76,10 @@ svg.call(zoomBehavior);
 
 // Redraw whenever the figure changes size (window resize, phone rotation).
 new ResizeObserver(resize).observe(figure);
+
+// Web fonts load after the first draw and are wider than the fallback font,
+// so measure again once they're ready.
+document.fonts.ready.then(() => {
+  clearCache();
+  draw();
+});

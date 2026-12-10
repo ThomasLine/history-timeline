@@ -1,7 +1,8 @@
 import type { ScaleLinear } from 'd3-scale';
 import type { Selection } from 'd3-selection';
+import type { PlacedLabel } from './layout';
+import { LABEL_FONT_FAMILY, LABEL_FONTS } from './measure';
 import { axisTicks } from './scale';
-import type { TimelineEvent } from './types';
 
 export interface TimelineView {
   svg: Selection<SVGSVGElement, unknown, null, undefined>;
@@ -11,18 +12,33 @@ export interface TimelineView {
   height: number;
 }
 
-/** How far above the axis a label sits. More significant events stand taller. */
-const STEM_HEIGHT: Record<number, number> = { 5: 180, 4: 130, 3: 80, 2: 50, 1: 30 };
+/** Vertical layout of the timeline: where the axis is and where label rows go. */
+export interface Geometry {
+  axisY: number;
+  rows: number;
+  /** Baseline y of the label text in a given row. */
+  rowY: (row: number) => number;
+}
+
+const ROW_HEIGHT = 28;
+const FIRST_ROW_OFFSET = 26; // from the axis up to the baseline of row 0
+const TOP_MARGIN = 24; // keep the top row clear of the header
+
+export function geometry(height: number): Geometry {
+  const axisY = Math.round(height * 0.75);
+  const rows = Math.max(0, Math.floor((axisY - FIRST_ROW_OFFSET - TOP_MARGIN) / ROW_HEIGHT) + 1);
+  return { axisY, rows, rowY: (row) => axisY - FIRST_ROW_OFFSET - row * ROW_HEIGHT };
+}
 
 /**
- * Draw the axis and the events. Called on every zoom or pan step.
+ * Draw the axis and the placed labels. Called on every zoom or pan step.
  *
  * We redraw from data each time instead of scaling the SVG: positions follow
  * the zoomed scale while text, dots and lines keep their size.
  */
-export function renderTimeline(view: TimelineView, events: TimelineEvent[]): void {
+export function renderTimeline(view: TimelineView, geo: Geometry, labels: PlacedLabel[]): void {
   const { svg, x, width, height } = view;
-  const axisY = Math.round(height * 0.75);
+  const { axisY, rowY } = geo;
   const [start, end] = x.domain() as [number, number];
 
   // --- Grid lines and tick labels ---------------------------------------
@@ -57,14 +73,12 @@ export function renderTimeline(view: TimelineView, events: TimelineEvent[]): voi
   svg.select('.axis').attr('x1', 0).attr('x2', width).attr('y1', axisY).attr('y2', axisY);
 
   // --- Events -----------------------------------------------------------
-  // Only draw events near the visible range; the rest would be off-screen.
-  const margin = (end - start) * 0.02;
-  const visible = events.filter((e) => e.start >= start - margin && e.start <= end + margin);
-
+  // Each group sits at the event's position on the axis; the label's own x
+  // may differ (pushed in at the screen edges), so it's drawn relative to that.
   const groups = svg
     .select<SVGGElement>('.events')
-    .selectAll<SVGGElement, TimelineEvent>('g.event')
-    .data(visible, (e) => e.id)
+    .selectAll<SVGGElement, PlacedLabel>('g.event')
+    .data(labels, (p) => p.event.id)
     .join((enter) => {
       const g = enter.append('g');
       g.append('line').attr('class', 'stem');
@@ -74,19 +88,22 @@ export function renderTimeline(view: TimelineView, events: TimelineEvent[]): voi
     });
 
   groups
-    .attr('class', (e) => `event s${e.significance}`)
-    .attr('transform', (e) => `translate(${x(e.start)},${axisY})`);
+    .attr('class', (p) => `event s${p.event.significance}`)
+    .attr('transform', (p) => `translate(${p.x},${axisY})`);
   groups
     .select('.stem')
     .attr('y1', 0)
-    .attr('y2', (e) => -STEM_HEIGHT[e.significance]!);
+    .attr('y2', (p) => rowY(p.row) - axisY + 5);
   groups
     .select('circle')
-    .attr('r', (e) => 2 + e.significance)
-    .style('fill', (e) => `var(--c-${e.category})`);
+    .attr('r', (p) => 2 + p.event.significance)
+    .style('fill', (p) => `var(--c-${p.event.category})`);
   groups
     .select('.label')
-    .attr('x', 6)
-    .attr('y', (e) => -STEM_HEIGHT[e.significance]! + 4)
-    .text((e) => e.title);
+    .attr('x', (p) => p.labelX - p.x)
+    .attr('y', (p) => rowY(p.row) - axisY)
+    .style('font-family', LABEL_FONT_FAMILY)
+    .style('font-size', (p) => `${LABEL_FONTS[p.event.significance].size}px`)
+    .style('font-weight', (p) => LABEL_FONTS[p.event.significance].weight)
+    .text((p) => p.event.title);
 }

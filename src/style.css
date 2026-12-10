@@ -108,19 +108,15 @@ h1 {
   opacity: 0.35;
 }
 
+/* Label font size and weight are set from LABEL_FONTS in measure.ts,
+   so the measured width always matches the drawn text. */
 .label {
   fill: var(--ink);
-  font-family: var(--font-display);
-  font-size: 14px;
 }
 
-.s5 .label {
-  font-size: 17px;
-  font-weight: 700;
-}
-
-.s4 .label {
-  font-size: 15px;
+.s1 .label,
+.s2 .label {
+  fill: var(--mute);
 }
 
 .hint {
