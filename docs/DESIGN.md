@@ -103,6 +103,8 @@ horizontal timeline always gets the full screen width:
 - **Keyboard:** + / − zoom, arrow keys pan, 0 shows everything, / searches, Esc clears
   selection.
 - Labels are pushed inward so they never leave the screen edge.
+- **URL:** the view and selected event live in the hash (`#from=…&to=…&event=…`), so a
+  view can be bookmarked or shared, and Back/Forward work (M9, decision 0010).
 - **Axis labels** adapt to zoom: millennia → centuries → decades → years → months.
 - Zoom limits: from the whole range down to about 1 month.
 
@@ -153,4 +155,6 @@ horizontal timeline always gets the full screen width:
 ## 10. Open questions
 
 - [ ] Months on the axis and zooming down to ~1 month (§5): the view stops at 2 years today.
-- [ ] Typo-tolerant search and shareable links to a view (`#1066`); see decision 0009.
+- [ ] Typo-tolerant search (decision 0009).
+- [ ] Hosting: put the app on the web (e.g. GitHub Pages) so links can be shared
+      (decision 0010).
