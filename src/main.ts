@@ -277,6 +277,11 @@ function draw(): void {
 function resize(): void {
   const rect = figure.getBoundingClientRect();
   if (rect.width === 0) return;
+  // The zoom transform is in pixels, so the same transform shows other years at another
+  // width. Remember the years on screen (or, the first time, the ones the URL asked
+  // for) and fit them to the new width.
+  const keep = initialRange ?? (width > 0 ? currentRange() : null);
+  initialRange = null;
   width = rect.width;
   height = rect.height;
   baseX.range([0, width]);
@@ -287,11 +292,9 @@ function resize(): void {
     [width, height],
   ];
   zoomBehavior.extent(bounds).translateExtent(bounds);
-  // The first time we know the width, start at the view the URL asked for.
-  if (initialRange) {
-    const { k, x } = transformForRange(initialRange, width);
+  if (keep) {
+    const { k, x } = transformForRange(keep, width);
     transform = zoomIdentity.translate(x, 0).scale(k);
-    initialRange = null;
   }
   // Re-apply the current transform so the new limits take effect, which also redraws.
   svg.call(zoomBehavior.transform, transform);
