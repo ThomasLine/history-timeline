@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import rawEvents from '../data/events.json';
 import { filterByDetail } from '../src/timeline/detail.ts';
+import { ERAS } from '../src/timeline/eras.ts';
 import { validateEvents } from '../src/timeline/events.ts';
 
 // Density rules for the dataset (docs/significance.md). These test the *data*, not the
@@ -9,21 +10,17 @@ const events = validateEvents(rawEvents);
 const visibleIn = (start: number, end: number) =>
   filterByDetail(events, { start, end }).map((e) => e.id);
 
-// The era shortcuts from the prototype (DESIGN.md §5), with the minimum number of events
-// each should show. The ancient world spans 2,800 years, so only significance 5 passes the
-// filter there. The owner decided (M5, decision 0006) that a sparser start of the timeline
-// is fine, so that view only needs one event.
-const ERAS: [string, number, number, number][] = [
-  ['Ancient world', -3300, -500, 1],
-  ['Classical', -800, 600, 5],
-  ['Middle Ages', 476, 1500, 5],
-  ['Early modern', 1450, 1800, 5],
-  ['Modern', 1750, 2030, 5],
-  ['20th century', 1900, 2030, 5],
-];
+// The era shortcuts (src/timeline/eras.ts), without "All", and the minimum number of
+// events each should show. The ancient world spans 2,800 years, so only significance 5
+// passes the filter there. The owner decided (M5, decision 0006) that a sparser start of
+// the timeline is fine, so that view only needs one event.
+const MIN_EVENTS: Record<string, number> = { 'Ancient world': 1 };
+const VIEWS = ERAS.filter((era) => era.name !== 'All').map(
+  (era) => [era.name, era.start, era.end, MIN_EVENTS[era.name] ?? 5] as const,
+);
 
 describe('dataset density', () => {
-  it.each(ERAS)('the %s view shows at least %i events', (_, start, end, min) => {
+  it.each(VIEWS)('the %s view shows at least %i events', (_, start, end, min) => {
     expect(visibleIn(start, end).length).toBeGreaterThanOrEqual(min);
   });
 
@@ -31,7 +28,7 @@ describe('dataset density', () => {
   // band rows) was checked in the browser and still reads well. Above ~35 the label rows
   // start hiding events, so re-score before raising this again.
   it('never crowds an era view with more than 35 events', () => {
-    for (const [name, start, end] of ERAS) {
+    for (const [name, start, end] of VIEWS) {
       expect(visibleIn(start, end).length, name).toBeLessThanOrEqual(35);
     }
   });
