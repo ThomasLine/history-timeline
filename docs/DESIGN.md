@@ -138,7 +138,8 @@ horizontal timeline always gets the full screen width:
 - [x] Periods as bands below the axis: works well.
 - [x] Detail panel at the bottom, not the side (a side panel steals width from a
       horizontal timeline).
-- [x] Navigation aids: overview strip + era shortcuts.
+- [x] Navigation aids: overview strip + era shortcuts, built in M7 with animated jumps
+      and keyboard shortcuts (decision 0008).
 - [x] Periods and points never share space: points stack in rows above the axis, periods
       in rows below it. Each side has its own collision rule (see decisions 0003 and 0005).
 - [x] Category `disaster` added (M4) for pandemics and collapses.
@@ -149,5 +150,5 @@ horizontal timeline always gets the full screen width:
 
 ## 10. Open questions
 
-- [ ] Overview strip and era shortcuts (§5): not yet assigned to a milestone.
+- [ ] Months on the axis and zooming down to ~1 month (§5): the view stops at 2 years today.
 - [ ] Search / jump to year?

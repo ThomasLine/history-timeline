@@ -442,3 +442,10 @@ h1 {
   font-size: 13px;
   pointer-events: none;
 }
+
+/* No keyboard hint on touch screens, where there usually is no keyboard. */
+@media (pointer: coarse) {
+  .hint .keys {
+    display: none;
+  }
+}
