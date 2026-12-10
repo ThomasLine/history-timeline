@@ -1,4 +1,32 @@
+import { TIME_MAX, TIME_MIN } from './scale.ts';
 import type { TimelineEvent } from './types.ts';
+
+const BCE = /^(bce|bc|b\.c\.(e\.)?)$/;
+const CE = /^(ce|ad|a\.d\.|c\.e\.)$/;
+
+/**
+ * Read a year typed in the search box, in our convention (−44 = 44 BCE), or null if
+ * the text isn't a year we can show.
+ *
+ * Accepts "1066", "44 BCE", "44bc", "300 B.C.", "AD 800", "800 ce" and "-44".
+ * Rejects "0" (the calendar goes from 1 BCE straight to 1 CE), "44 BCE" written with
+ * a minus too, and years outside the timeline.
+ */
+export function parseYear(text: string): number | null {
+  const q = normalizeText(text);
+  const match = /^(?:(ad|a\.d\.)\s*)?(-)?\s*(\d{1,4})\s*([a-z.]*)$/.exec(q);
+  if (!match) return null;
+  const [, adBefore, minus, digits, era] = match;
+  const isBce = era !== undefined && BCE.test(era);
+  const isCe = adBefore !== undefined || (era !== undefined && CE.test(era));
+  if (era && !isBce && !isCe) return null; // "1066 xyz"
+  if (minus && (isBce || isCe)) return null; // "-44 BCE" is ambiguous
+  if (adBefore && era) return null; // "AD 800 CE"
+
+  const year = Number(digits) * (minus || isBce ? -1 : 1);
+  if (year === 0 || year < TIME_MIN || year > TIME_MAX) return null;
+  return year;
+}
 
 // Search in our own events (DESIGN.md §10). Pure functions, tested in tests/search.test.ts.
 

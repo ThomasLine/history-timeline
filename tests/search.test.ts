@@ -1,10 +1,42 @@
 import { describe, expect, it } from 'vitest';
 import rawEvents from '../data/events.json';
 import { validateEvents } from '../src/timeline/events.ts';
-import { normalizeText, searchEvents } from '../src/timeline/search.ts';
+import { normalizeText, parseYear, searchEvents } from '../src/timeline/search.ts';
 import { makeEvent } from './helpers.ts';
 
 const ids = (events: { id: string }[]) => events.map((e) => e.id);
+
+describe('parseYear', () => {
+  it.each([
+    ['1066', 1066],
+    ['  1066 ', 1066],
+    ['44 BCE', -44],
+    ['44bc', -44],
+    ['300 B.C.', -300],
+    ['300 b.c.e.', -300],
+    ['-44', -44],
+    ['AD 800', 800],
+    ['800 ce', 800],
+    ['800 AD', 800],
+    ['3000 BCE', -3000],
+  ])('reads %j as %d', (text, year) => {
+    expect(parseYear(text)).toBe(year);
+  });
+
+  it.each([
+    ['', 'empty'],
+    ['magna', 'not a year'],
+    ['1066 xyz', 'unknown era'],
+    ['-44 BCE', 'minus and BCE together'],
+    ['AD 800 CE', 'era written twice'],
+    ['0', 'there is no year 0'],
+    ['5000 BCE', 'before the timeline'],
+    ['2100', 'after the timeline'],
+    ['10660', 'five digits'],
+  ])('rejects %j (%s)', (text) => {
+    expect(parseYear(text)).toBeNull();
+  });
+});
 
 describe('normalizeText', () => {
   it('ignores case, accents, dash types and extra spaces', () => {
