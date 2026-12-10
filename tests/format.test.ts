@@ -154,6 +154,12 @@ describe('formatEventDate', () => {
     'russian-revolution': '7 November 1917',
     sputnik: '4 October 1957',
     'moon-landing': '20 July 1969',
+    'east-west-schism': '16 July 1054',
+    'norman-conquest': '14 October 1066',
+    'meiji-restoration': '3 January 1868',
+    'united-nations-founded': '24 October 1945',
+    'india-pakistan-independence': '15 August 1947',
+    'peoples-republic-of-china': '1 October 1949',
     'fall-of-berlin-wall': '9 November 1989',
   };
 

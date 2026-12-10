@@ -36,6 +36,24 @@
     "wikipedia": "Old_Kingdom_of_Egypt"
   },
   {
+    "id": "indus-valley",
+    "title": "Indus Valley Civilisation",
+    "start": -2600,
+    "end": -1900,
+    "precision": "century",
+    "significance": 4,
+    "category": "culture",
+    "summary": "Planned cities such as Mohenjo-daro, with grid streets and drains, make it one of the three earliest civilisations.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Indus_Valley_Civilisation"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Indus_Valley_Civilisation"
+  },
+  {
     "id": "great-pyramid",
     "title": "Great Pyramid of Giza completed",
     "start": -2560,
@@ -54,12 +72,30 @@
     "wikipedia": "Great_Pyramid_of_Giza"
   },
   {
+    "id": "akkadian-empire",
+    "title": "Sargon founds the Akkadian Empire",
+    "start": -2334,
+    "end": null,
+    "precision": "decade",
+    "significance": 4,
+    "category": "politics",
+    "summary": "Often called the first empire: Sargon unites the city-states of Mesopotamia under one ruler.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Akkadian_Empire"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Akkadian_Empire"
+  },
+  {
     "id": "code-of-hammurabi",
     "title": "Code of Hammurabi",
     "start": -1754,
     "end": null,
     "precision": "decade",
-    "significance": 3,
+    "significance": 4,
     "category": "politics",
     "summary": "A Babylonian king has nearly 300 laws carved in stone, one of the oldest written legal codes.",
     "sources": [
@@ -72,12 +108,48 @@
     "wikipedia": "Code_of_Hammurabi"
   },
   {
+    "id": "shang-dynasty",
+    "title": "Shang dynasty",
+    "start": -1600,
+    "end": -1046,
+    "precision": "century",
+    "significance": 3,
+    "category": "politics",
+    "summary": "China's first dynasty with writing: questions to the gods carved on oracle bones, the root of Chinese script.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Shang_dynasty"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Shang_dynasty"
+  },
+  {
+    "id": "new-kingdom-egypt",
+    "title": "New Kingdom of Egypt",
+    "start": -1550,
+    "end": -1070,
+    "precision": "decade",
+    "significance": 4,
+    "category": "politics",
+    "summary": "Egypt at the height of its power, the age of Hatshepsut, Akhenaten, Tutankhamun and Ramesses II.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/New_Kingdom_of_Egypt"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "New_Kingdom_of_Egypt"
+  },
+  {
     "id": "bronze-age-collapse",
     "title": "Bronze Age collapse",
     "start": -1200,
     "end": -1150,
     "precision": "decade",
-    "significance": 3,
+    "significance": 4,
     "category": "disaster",
     "summary": "Within a few decades many Eastern Mediterranean civilisations fall, from the Hittites to Mycenaean Greece.",
     "sources": [
@@ -88,6 +160,42 @@
     ],
     "wikidata": null,
     "wikipedia": "Late_Bronze_Age_collapse"
+  },
+  {
+    "id": "phoenician-alphabet",
+    "title": "Phoenician alphabet",
+    "start": -1050,
+    "end": null,
+    "precision": "century",
+    "significance": 4,
+    "category": "culture",
+    "summary": "A short alphabet of consonants that becomes the ancestor of the Greek, Latin, Hebrew and Arabic scripts.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Phoenician_alphabet"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Phoenician_alphabet"
+  },
+  {
+    "id": "founding-of-rome",
+    "title": "Founding of Rome",
+    "start": -753,
+    "end": null,
+    "precision": "year",
+    "significance": 3,
+    "category": "politics",
+    "summary": "According to legend Romulus founds the city; Romans later counted their years from this date.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Founding_of_Rome"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Founding_of_Rome"
   },
   {
     "id": "confucius-born",
@@ -108,6 +216,24 @@
     "wikipedia": "Confucius"
   },
   {
+    "id": "achaemenid-empire",
+    "title": "Achaemenid Persian Empire",
+    "start": -550,
+    "end": -330,
+    "precision": "year",
+    "significance": 4,
+    "category": "politics",
+    "summary": "Cyrus the Great founds the largest empire the world had yet seen, stretching from Egypt to India.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Achaemenid_Empire"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Achaemenid_Empire"
+  },
+  {
     "id": "athenian-democracy",
     "title": "Athenian democracy",
     "start": -508,
@@ -124,6 +250,24 @@
     ],
     "wikidata": null,
     "wikipedia": "Athenian_democracy"
+  },
+  {
+    "id": "the-buddha",
+    "title": "The Buddha teaches in India",
+    "start": -500,
+    "end": null,
+    "precision": "century",
+    "significance": 4,
+    "category": "religion",
+    "summary": "Siddhartha Gautama teaches a path out of suffering; Buddhism spreads across Asia. His exact dates are debated.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/The_Buddha"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "The_Buddha"
   },
   {
     "id": "battle-of-marathon",
@@ -178,6 +322,24 @@
     ],
     "wikidata": null,
     "wikipedia": "Wars_of_Alexander_the_Great"
+  },
+  {
+    "id": "maurya-empire",
+    "title": "Maurya Empire",
+    "start": -322,
+    "end": -185,
+    "precision": "year",
+    "significance": 3,
+    "category": "politics",
+    "summary": "The first empire over most of India. Under Ashoka it turns to Buddhism and spreads it abroad.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Maurya_Empire"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Maurya_Empire"
   },
   {
     "id": "qin-unifies-china",
@@ -288,6 +450,24 @@
     "wikipedia": "Crucifixion_of_Jesus"
   },
   {
+    "id": "classic-maya",
+    "title": "Classic Maya civilisation",
+    "start": 250,
+    "end": 900,
+    "precision": "century",
+    "significance": 3,
+    "category": "culture",
+    "summary": "Maya city-states flourish in Mesoamerica, with writing, astronomy and a precise calendar.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Maya_civilization"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Maya_civilization"
+  },
+  {
     "id": "edict-of-milan",
     "title": "Edict of Milan",
     "start": 313,
@@ -360,6 +540,42 @@
     "wikipedia": "Hijrah"
   },
   {
+    "id": "abbasid-caliphate",
+    "title": "Abbasid Caliphate",
+    "start": 750,
+    "end": 1258,
+    "precision": "year",
+    "significance": 4,
+    "category": "politics",
+    "summary": "Baghdad becomes a world centre of science, medicine and translation: the Islamic Golden Age.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Abbasid_Caliphate"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Abbasid_Caliphate"
+  },
+  {
+    "id": "viking-age",
+    "title": "Viking Age",
+    "start": 793,
+    "end": 1066,
+    "precision": "year",
+    "significance": 3,
+    "category": "exploration",
+    "summary": "Norse raiders, traders and settlers reach from Dublin to Kyiv, and across the Atlantic to North America.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Viking_Age"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Viking_Age"
+  },
+  {
     "id": "charlemagne-crowned",
     "title": "Charlemagne crowned emperor",
     "start": 800.982,
@@ -376,6 +592,24 @@
     ],
     "wikidata": null,
     "wikipedia": "Charlemagne"
+  },
+  {
+    "id": "song-dynasty",
+    "title": "Song dynasty",
+    "start": 960,
+    "end": 1279,
+    "precision": "year",
+    "significance": 4,
+    "category": "politics",
+    "summary": "China leads the world in technology: paper money, the magnetic compass, gunpowder weapons and movable type.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Song_dynasty"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Song_dynasty"
   },
   {
     "id": "leif-erikson",
@@ -396,6 +630,42 @@
     "wikipedia": "Leif_Erikson"
   },
   {
+    "id": "east-west-schism",
+    "title": "East–West Schism",
+    "start": 1054.538,
+    "end": null,
+    "precision": "day",
+    "significance": 3,
+    "category": "religion",
+    "summary": "Christianity splits into the Catholic West and the Orthodox East.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/East%E2%80%93West_Schism"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "East–West_Schism"
+  },
+  {
+    "id": "norman-conquest",
+    "title": "Norman conquest of England",
+    "start": 1066.785,
+    "end": null,
+    "precision": "day",
+    "significance": 3,
+    "category": "war",
+    "summary": "William of Normandy wins at Hastings and takes the English crown, reshaping English rule and language.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Norman_Conquest"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Norman_Conquest"
+  },
+  {
     "id": "first-crusade",
     "title": "First Crusade",
     "start": 1096,
@@ -412,6 +682,24 @@
     ],
     "wikidata": null,
     "wikipedia": "First_Crusade"
+  },
+  {
+    "id": "angkor-wat",
+    "title": "Angkor Wat built",
+    "start": 1113,
+    "end": 1150,
+    "precision": "decade",
+    "significance": 2,
+    "category": "culture",
+    "summary": "The Khmer Empire builds the largest religious monument in the world.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Angkor_Wat"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Angkor_Wat"
   },
   {
     "id": "mongol-empire",
@@ -448,6 +736,42 @@
     ],
     "wikidata": null,
     "wikipedia": "Magna_Carta"
+  },
+  {
+    "id": "mansa-musa-pilgrimage",
+    "title": "Mansa Musa's pilgrimage to Mecca",
+    "start": 1324,
+    "end": null,
+    "precision": "year",
+    "significance": 2,
+    "category": "economy",
+    "summary": "The Mali Empire's ruler brings so much gold to Cairo that he upsets its prices for years.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Mansa_Musa"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Mansa_Musa"
+  },
+  {
+    "id": "tenochtitlan-founded",
+    "title": "Tenochtitlan founded",
+    "start": 1325,
+    "end": null,
+    "precision": "decade",
+    "significance": 2,
+    "category": "politics",
+    "summary": "The Aztecs found their capital on a lake island; it grows into one of the largest cities in the world.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Tenochtitlan"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Tenochtitlan"
   },
   {
     "id": "black-death",
@@ -502,6 +826,24 @@
     ],
     "wikidata": null,
     "wikipedia": "Renaissance"
+  },
+  {
+    "id": "inca-empire",
+    "title": "Inca Empire",
+    "start": 1438,
+    "end": 1533,
+    "precision": "year",
+    "significance": 3,
+    "category": "politics",
+    "summary": "The largest empire of the Americas before Columbus, held together by roads along the Andes.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Inca_Empire"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Inca_Empire"
   },
   {
     "id": "gutenberg-press",
@@ -612,6 +954,42 @@
     "wikipedia": "Magellan_expedition"
   },
   {
+    "id": "mughal-empire",
+    "title": "Mughal Empire",
+    "start": 1526,
+    "end": 1857,
+    "precision": "year",
+    "significance": 3,
+    "category": "politics",
+    "summary": "Muslim emperors rule most of India and build monuments such as the Taj Mahal.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Mughal_Empire"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Mughal_Empire"
+  },
+  {
+    "id": "atlantic-slave-trade",
+    "title": "Atlantic slave trade",
+    "start": 1526,
+    "end": 1867,
+    "precision": "decade",
+    "significance": 4,
+    "category": "economy",
+    "summary": "About 12.5 million Africans are shipped to the Americas in chains, shaping Africa, Europe and the Americas.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Atlantic_slave_trade"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Atlantic_slave_trade"
+  },
+  {
     "id": "thirty-years-war",
     "title": "Thirty Years' War",
     "start": 1618.39,
@@ -684,6 +1062,24 @@
     "wikipedia": "French_Revolution"
   },
   {
+    "id": "haitian-revolution",
+    "title": "Haitian Revolution",
+    "start": 1791.637,
+    "end": 1804.001,
+    "precision": "year",
+    "significance": 3,
+    "category": "politics",
+    "summary": "Enslaved people overthrow French rule and found Haiti, the first free Black republic.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Haitian_Revolution"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Haitian_Revolution"
+  },
+  {
     "id": "norway-constitution",
     "title": "Norway's constitution",
     "start": 1814.374,
@@ -736,6 +1132,24 @@
     ],
     "wikidata": null,
     "wikipedia": "American_Civil_War"
+  },
+  {
+    "id": "meiji-restoration",
+    "title": "Meiji Restoration",
+    "start": 1868.007,
+    "end": null,
+    "precision": "day",
+    "significance": 3,
+    "category": "politics",
+    "summary": "Imperial rule returns to Japan, which opens up and modernises within a generation.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Meiji_Restoration"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Meiji_Restoration"
   },
   {
     "id": "norway-union-dissolved",
@@ -828,6 +1242,24 @@
     "wikipedia": "World_War_II"
   },
   {
+    "id": "united-nations-founded",
+    "title": "United Nations founded",
+    "start": 1945.812,
+    "end": null,
+    "precision": "day",
+    "significance": 3,
+    "category": "politics",
+    "summary": "Fifty-one countries found an organisation to keep international peace after the Second World War.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/United_Nations"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "United_Nations"
+  },
+  {
     "id": "cold-war",
     "title": "Cold War",
     "start": 1947,
@@ -846,6 +1278,42 @@
     "wikipedia": "Cold_War"
   },
   {
+    "id": "india-pakistan-independence",
+    "title": "India and Pakistan independent",
+    "start": 1947.621,
+    "end": null,
+    "precision": "day",
+    "significance": 3,
+    "category": "politics",
+    "summary": "British rule in South Asia ends, and the partition into two states displaces millions.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Partition_of_India"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Partition_of_India"
+  },
+  {
+    "id": "peoples-republic-of-china",
+    "title": "People's Republic of China",
+    "start": 1949.749,
+    "end": null,
+    "precision": "day",
+    "significance": 3,
+    "category": "politics",
+    "summary": "Mao Zedong proclaims the People's Republic after the civil war.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Chinese_Communist_Revolution"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Chinese_Communist_Revolution"
+  },
+  {
     "id": "sputnik",
     "title": "Sputnik",
     "start": 1957.758,
@@ -862,6 +1330,24 @@
     ],
     "wikidata": null,
     "wikipedia": "Sputnik_1"
+  },
+  {
+    "id": "year-of-africa",
+    "title": "Year of Africa",
+    "start": 1960,
+    "end": null,
+    "precision": "year",
+    "significance": 3,
+    "category": "politics",
+    "summary": "Seventeen African countries become independent in a single year.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Year_of_Africa"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Year_of_Africa"
   },
   {
     "id": "moon-landing",

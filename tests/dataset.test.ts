@@ -9,21 +9,28 @@ const events = validateEvents(rawEvents);
 const visibleIn = (start: number, end: number) =>
   filterByDetail(events, { start, end }).map((e) => e.id);
 
-// The era shortcuts from the prototype (DESIGN.md §5).
-const ERAS: [string, number, number][] = [
-  ['Ancient world', -3300, -500],
-  ['Classical', -800, 600],
-  ['Middle Ages', 476, 1500],
-  ['Early modern', 1450, 1800],
-  ['Modern', 1750, 2030],
-  ['20th century', 1900, 2030],
+// The era shortcuts from the prototype (DESIGN.md §5), with the minimum number of events
+// each should show. The ancient world spans 2,800 years, so only significance 5 passes the
+// filter there. The owner decided (M5, decision 0006) that a sparser start of the timeline
+// is fine, so that view only needs one event.
+const ERAS: [string, number, number, number][] = [
+  ['Ancient world', -3300, -500, 1],
+  ['Classical', -800, 600, 5],
+  ['Middle Ages', 476, 1500, 5],
+  ['Early modern', 1450, 1800, 5],
+  ['Modern', 1750, 2030, 5],
+  ['20th century', 1900, 2030, 5],
 ];
 
-// Skipped until the M5 data review lands (step 4): today the ancient world shows 1 event
-// and 2500–1000 BCE and 700–1200 CE have nothing of significance 4.
-describe.skip('dataset density', () => {
-  it.each(ERAS)('the %s view shows at least 5 events', (_, start, end) => {
-    expect(visibleIn(start, end).length).toBeGreaterThanOrEqual(5);
+describe('dataset density', () => {
+  it.each(ERAS)('the %s view shows at least %i events', (_, start, end, min) => {
+    expect(visibleIn(start, end).length).toBeGreaterThanOrEqual(min);
+  });
+
+  it('never crowds an era view with more than 25 events', () => {
+    for (const [name, start, end] of ERAS) {
+      expect(visibleIn(start, end).length, name).toBeLessThanOrEqual(25);
+    }
   });
 
   it('has an event of significance 4+ in every 500-year window after 3000 BCE', () => {
