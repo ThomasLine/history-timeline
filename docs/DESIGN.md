@@ -54,7 +54,8 @@ One event (or period) per entry in `data/events.json`:
 | `wikidata`     | string \| null | Key for API lookups.                                  |
 | `wikipedia`    | string \| null | English article title for the summary API.            |
 
-Categories (draft): `politics`, `war`, `science`, `culture`, `religion`, `economy`, `exploration`.
+Categories: `politics`, `war`, `science`, `culture`, `religion`, `economy`, `exploration`,
+`disaster` (pandemics, collapses, natural disasters; added in M4).
 
 ## 4. Level of detail (core logic)
 

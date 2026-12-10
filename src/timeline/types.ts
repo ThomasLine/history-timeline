@@ -8,6 +8,7 @@ export const CATEGORIES = [
   'religion',
   'economy',
   'exploration',
+  'disaster',
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
 

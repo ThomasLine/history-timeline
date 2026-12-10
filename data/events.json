@@ -18,6 +18,24 @@
     "wikipedia": "Cuneiform"
   },
   {
+    "id": "old-kingdom-egypt",
+    "title": "Old Kingdom of Egypt",
+    "start": -2686,
+    "end": -2181,
+    "precision": "century",
+    "significance": 3,
+    "category": "politics",
+    "summary": "The age of the pyramid builders: a strong, centralised state ruled by pharaohs from Memphis.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Old_Kingdom_of_Egypt"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Old_Kingdom_of_Egypt"
+  },
+  {
     "id": "great-pyramid",
     "title": "Great Pyramid of Giza completed",
     "start": -2560,
@@ -52,6 +70,24 @@
     ],
     "wikidata": null,
     "wikipedia": "Code_of_Hammurabi"
+  },
+  {
+    "id": "bronze-age-collapse",
+    "title": "Bronze Age collapse",
+    "start": -1200,
+    "end": -1150,
+    "precision": "decade",
+    "significance": 3,
+    "category": "disaster",
+    "summary": "Within a few decades many Eastern Mediterranean civilisations fall, from the Hittites to Mycenaean Greece.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Late_Bronze_Age_collapse"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Late_Bronze_Age_collapse"
   },
   {
     "id": "confucius-born",
@@ -126,6 +162,24 @@
     "wikipedia": "Trial_of_Socrates"
   },
   {
+    "id": "alexander-conquests",
+    "title": "Conquests of Alexander the Great",
+    "start": -336,
+    "end": -323,
+    "precision": "year",
+    "significance": 4,
+    "category": "war",
+    "summary": "In thirteen years Alexander builds an empire from Greece to India and spreads Greek culture.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Wars_of_Alexander_the_Great"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Wars_of_Alexander_the_Great"
+  },
+  {
     "id": "qin-unifies-china",
     "title": "Qin unifies China",
     "start": -221,
@@ -162,6 +216,24 @@
     "wikipedia": "Hannibal's_crossing_of_the_Alps"
   },
   {
+    "id": "han-dynasty",
+    "title": "Han dynasty",
+    "start": -202,
+    "end": 220,
+    "precision": "year",
+    "significance": 3,
+    "category": "politics",
+    "summary": "A long golden age for China that opens the Silk Road and gives the Han Chinese their name.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Han_dynasty"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Han_dynasty"
+  },
+  {
     "id": "assassination-of-caesar",
     "title": "Assassination of Julius Caesar",
     "start": -43.799,
@@ -178,6 +250,24 @@
     ],
     "wikidata": null,
     "wikipedia": "Assassination_of_Julius_Caesar"
+  },
+  {
+    "id": "roman-empire",
+    "title": "Roman Empire",
+    "start": -27,
+    "end": 476.675,
+    "precision": "year",
+    "significance": 4,
+    "category": "politics",
+    "summary": "From Augustus to the fall of the West, Rome rules the Mediterranean world.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Roman_Empire"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Roman_Empire"
   },
   {
     "id": "crucifixion-of-jesus",
@@ -234,6 +324,24 @@
     "wikipedia": "Fall_of_the_Western_Roman_Empire"
   },
   {
+    "id": "tang-dynasty",
+    "title": "Tang dynasty",
+    "start": 618,
+    "end": 907,
+    "precision": "year",
+    "significance": 2,
+    "category": "politics",
+    "summary": "A cosmopolitan high point of Chinese culture, poetry and trade.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Tang_dynasty"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Tang_dynasty"
+  },
+  {
     "id": "hijra",
     "title": "The Hijra",
     "start": 622,
@@ -288,6 +396,42 @@
     "wikipedia": "Leif_Erikson"
   },
   {
+    "id": "first-crusade",
+    "title": "First Crusade",
+    "start": 1096,
+    "end": 1099.536,
+    "precision": "year",
+    "significance": 3,
+    "category": "war",
+    "summary": "Western European armies march east and capture Jerusalem in 1099.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/First_Crusade"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "First_Crusade"
+  },
+  {
+    "id": "mongol-empire",
+    "title": "Mongol Empire",
+    "start": 1206,
+    "end": 1368,
+    "precision": "year",
+    "significance": 4,
+    "category": "politics",
+    "summary": "Genghis Khan and his heirs build the largest contiguous land empire in history.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Mongol_Empire"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Mongol_Empire"
+  },
+  {
     "id": "magna-carta",
     "title": "Magna Carta",
     "start": 1215.453,
@@ -304,6 +448,60 @@
     ],
     "wikidata": null,
     "wikipedia": "Magna_Carta"
+  },
+  {
+    "id": "black-death",
+    "title": "Black Death",
+    "start": 1346,
+    "end": 1353,
+    "precision": "year",
+    "significance": 5,
+    "category": "disaster",
+    "summary": "Plague kills perhaps a third to half of Europe's population within a few years.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Black_Death"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Black_Death"
+  },
+  {
+    "id": "ming-dynasty",
+    "title": "Ming dynasty",
+    "start": 1368,
+    "end": 1644,
+    "precision": "year",
+    "significance": 2,
+    "category": "politics",
+    "summary": "After Mongol rule ends, the Ming rebuild the Great Wall and send fleets across the Indian Ocean.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Ming_dynasty"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Ming_dynasty"
+  },
+  {
+    "id": "renaissance",
+    "title": "Renaissance",
+    "start": 1400,
+    "end": 1600,
+    "precision": "century",
+    "significance": 3,
+    "category": "culture",
+    "summary": "A revival of classical art and learning that starts in Italy and spreads across Europe.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Renaissance"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Renaissance"
   },
   {
     "id": "gutenberg-press",
@@ -396,6 +594,60 @@
     "wikipedia": "Ninety-five_Theses"
   },
   {
+    "id": "magellan-expedition",
+    "title": "Magellan's circumnavigation",
+    "start": 1519.719,
+    "end": 1522.681,
+    "precision": "day",
+    "significance": 2,
+    "category": "exploration",
+    "summary": "The first voyage around the world; one of five ships makes it home.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Magellan_expedition"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Magellan_expedition"
+  },
+  {
+    "id": "thirty-years-war",
+    "title": "Thirty Years' War",
+    "start": 1618.39,
+    "end": 1648.812,
+    "precision": "year",
+    "significance": 3,
+    "category": "war",
+    "summary": "A devastating war in Central Europe, ended by the Peace of Westphalia.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Thirty_Years'_War"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Thirty_Years'_War"
+  },
+  {
+    "id": "industrial-revolution",
+    "title": "Industrial Revolution",
+    "start": 1760,
+    "end": 1840,
+    "precision": "decade",
+    "significance": 5,
+    "category": "economy",
+    "summary": "Steam power and factories transform how goods are made, starting in Britain.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Industrial_Revolution"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Industrial_Revolution"
+  },
+  {
     "id": "us-independence",
     "title": "US Declaration of Independence",
     "start": 1776.505,
@@ -412,6 +664,24 @@
     ],
     "wikidata": null,
     "wikipedia": "United_States_Declaration_of_Independence"
+  },
+  {
+    "id": "french-revolution",
+    "title": "French Revolution",
+    "start": 1789.341,
+    "end": 1799.856,
+    "precision": "year",
+    "significance": 5,
+    "category": "politics",
+    "summary": "The storming of the Bastille starts a revolution that ends the monarchy and spreads ideas of rights and citizenship.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/French_Revolution"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "French_Revolution"
   },
   {
     "id": "norway-constitution",
@@ -450,6 +720,24 @@
     "wikipedia": "On_the_Origin_of_Species"
   },
   {
+    "id": "american-civil-war",
+    "title": "American Civil War",
+    "start": 1861.278,
+    "end": 1865.27,
+    "precision": "year",
+    "significance": 3,
+    "category": "war",
+    "summary": "The Union defeats the Confederacy, and slavery is abolished in the United States.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/American_Civil_War"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "American_Civil_War"
+  },
+  {
     "id": "norway-union-dissolved",
     "title": "Norway leaves the union with Sweden",
     "start": 1905.432,
@@ -486,6 +774,24 @@
     "wikipedia": "Assassination_of_Archduke_Franz_Ferdinand"
   },
   {
+    "id": "world-war-i",
+    "title": "First World War",
+    "start": 1914.571,
+    "end": 1918.862,
+    "precision": "day",
+    "significance": 5,
+    "category": "war",
+    "summary": "Industrialised war between the great powers kills around 20 million people.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/World_War_I"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "World_War_I"
+  },
+  {
     "id": "russian-revolution",
     "title": "Russian Revolution",
     "start": 1917.851,
@@ -502,6 +808,42 @@
     ],
     "wikidata": null,
     "wikipedia": "October_Revolution"
+  },
+  {
+    "id": "world-war-ii",
+    "title": "Second World War",
+    "start": 1939.667,
+    "end": 1945.67,
+    "precision": "day",
+    "significance": 5,
+    "category": "war",
+    "summary": "The deadliest conflict in history, with an estimated 70–85 million dead.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/World_War_II"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "World_War_II"
+  },
+  {
+    "id": "cold-war",
+    "title": "Cold War",
+    "start": 1947,
+    "end": 1991.985,
+    "precision": "year",
+    "significance": 4,
+    "category": "politics",
+    "summary": "A long standoff between the US and the Soviet Union, fought through arms races and proxy wars.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Cold_War"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Cold_War"
   },
   {
     "id": "sputnik",
@@ -556,5 +898,23 @@
     ],
     "wikidata": null,
     "wikipedia": "Fall_of_the_Berlin_Wall"
+  },
+  {
+    "id": "covid-19-pandemic",
+    "title": "COVID-19 pandemic",
+    "start": 2020.19,
+    "end": 2023.341,
+    "precision": "day",
+    "significance": 3,
+    "category": "disaster",
+    "summary": "A coronavirus pandemic disrupts the whole world; the WHO emergency lasts from March 2020 to May 2023.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/COVID-19_pandemic"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "COVID-19_pandemic"
   }
 ]

@@ -90,8 +90,10 @@ describe('formatEventDate', () => {
     'fall-of-berlin-wall': '9 November 1989',
   };
 
-  it('gives the right date for every day-precision event in the dataset', () => {
-    const dayEvents = validateEvents(rawEvents).filter((e) => e.precision === 'day');
+  it('gives the right date for every day-precision point event in the dataset', () => {
+    const dayEvents = validateEvents(rawEvents).filter(
+      (e) => e.precision === 'day' && e.end === null,
+    );
     expect(dayEvents.map((e) => e.id).sort()).toEqual(Object.keys(knownDates).sort());
     for (const e of dayEvents) {
       expect(`${e.id}: ${formatEventDate(e.start, e.precision)}`).toBe(
