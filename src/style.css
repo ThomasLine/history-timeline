@@ -27,10 +27,10 @@ body {
   margin: 0;
 }
 
-/* Header on top, the timeline fills the rest of the window. */
+/* Header on top, the timeline fills the middle, the detail panel at the bottom. */
 body {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
   background: var(--bg);
   color: var(--ink);
   font: 16px/1.5 var(--font-ui);
@@ -155,6 +155,155 @@ h1 {
   stroke: var(--accent);
   stroke-width: 2;
   stroke-dasharray: 4 3;
+}
+
+/* --- Detail panel (DESIGN.md §5: at the bottom, so the timeline keeps its full width) --- */
+.panel {
+  --panel: #e2dacd;
+  position: relative;
+  max-height: 34vh;
+  overflow: auto;
+  padding: 16px 16px 18px;
+  border-top: 2px solid var(--ink);
+  background: var(--panel);
+}
+
+.panel .empty {
+  margin: 0;
+  color: var(--mute);
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) auto;
+  gap: 8px 32px;
+  align-items: start;
+  padding-right: 44px;
+}
+
+.panel h2 {
+  margin: 4px 0 10px;
+  font: 700 clamp(22px, 2.2vw, 28px) / 1.15 var(--font-display);
+  text-wrap: balance;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--mute);
+  font-size: 14px;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  flex: none;
+  border-radius: 50%;
+}
+
+.sig {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--mute);
+  font-size: 13px;
+}
+
+.sig i {
+  width: 16px;
+  height: 8px;
+  border-radius: 1px;
+  background: var(--ink);
+  opacity: 0.2;
+}
+
+.sig i.on {
+  background: var(--accent);
+  opacity: 1;
+}
+
+.sig span {
+  margin-left: 8px;
+}
+
+.summary {
+  margin: 0 0 10px;
+}
+
+.extract {
+  margin: 0;
+  padding: 2px 0 2px 12px;
+  border-left: 3px solid var(--accent);
+  font-size: 15px;
+}
+
+.extract.loading,
+.extract.error,
+.extract .credit {
+  color: var(--mute);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.actions a,
+.actions button {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font: 600 15px var(--font-ui);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.actions .primary {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.actions a:focus-visible,
+.actions button:focus-visible,
+.close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--mute);
+  font-size: 26px;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .panel {
+    max-height: 45vh;
+  }
 }
 
 .hint {

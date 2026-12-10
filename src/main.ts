@@ -10,6 +10,9 @@ import { createCanvasMeasurer } from './timeline/measure';
 import { geometry, renderTimeline } from './timeline/render';
 import { MAX_ZOOM, TIME_MAX, TIME_MIN } from './timeline/scale';
 import type { TimelineEvent } from './timeline/types';
+import { transformForRange, zoomRangeFor } from './timeline/zoom';
+import { createWikipediaClient } from './api/wikipedia';
+import { createDetailPanel } from './ui/panel';
 import './style.css';
 
 const events = validateEvents(rawEvents);
@@ -33,9 +36,25 @@ let width = 0;
 let height = 0;
 let selected: TimelineEvent | null = null;
 
+const wikipedia = createWikipediaClient();
+const panel = createDetailPanel(document.querySelector<HTMLElement>('#panel')!, {
+  getSummary: (title) => wikipedia.getSummary(title),
+  onZoomTo: zoomToEvent,
+  onClose: () => selectEvent(null),
+});
+
 function selectEvent(event: TimelineEvent | null): void {
+  if (event === selected) return;
   selected = event;
+  panel.show(event);
   draw();
+}
+
+function zoomToEvent(event: TimelineEvent): void {
+  const { k, x } = transformForRange(zoomRangeFor(event), width);
+  // Setting the transform through d3-zoom keeps its internal state in sync, so
+  // the next wheel or drag continues from here. It fires 'zoom', which redraws.
+  svg.call(zoomBehavior.transform, zoomIdentity.translate(x, 0).scale(k));
 }
 
 const zoomBehavior = zoom<SVGSVGElement, unknown>()
@@ -84,6 +103,11 @@ function resize(): void {
 }
 
 svg.call(zoomBehavior);
+
+// Esc clears the selection and closes the panel.
+window.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Escape') selectEvent(null);
+});
 
 // Redraw whenever the figure changes size (window resize, phone rotation).
 new ResizeObserver(resize).observe(figure);
