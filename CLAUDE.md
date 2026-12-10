@@ -9,7 +9,7 @@ Record architectural decisions in `docs/decisions/` (one short markdown file per
 ## Purpose & working style
 
 - This is a **learning project**. The owner wants to learn history, web development
-  and AI-assisted development. Explain *why* you make non-obvious choices.
+  and AI-assisted development. Explain _why_ you make non-obvious choices.
 - The owner writes in Norwegian; code, comments, docs and content are in English.
 - Work in small vertical slices. Propose a plan before larger changes.
 - Prefer simple, readable code over clever code. No new dependencies without asking.

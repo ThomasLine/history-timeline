@@ -12,13 +12,13 @@ Learning goals for the owner: history, building a web app, using public APIs
 
 ## 2. Scope decisions
 
-| Decision     | Choice                                   |
-|--------------|------------------------------------------|
-| Coverage     | World history                            |
-| Time range   | ~3200 BCE → present                      |
-| Layout       | One single timeline (no parallel lanes)  |
-| Language     | English                                  |
-| Sources      | Wikipedia (summaries), Wikidata (facts)  |
+| Decision   | Choice                                  |
+| ---------- | --------------------------------------- |
+| Coverage   | World history                           |
+| Time range | ~3200 BCE → present                     |
+| Layout     | One single timeline (no parallel lanes) |
+| Language   | English                                 |
+| Sources    | Wikipedia (summaries), Wikidata (facts) |
 
 ## 3. Data model
 
@@ -40,19 +40,19 @@ One event (or period) per entry in `data/events.json`:
 }
 ```
 
-| Field          | Type                | Notes                                                    |
-|----------------|---------------------|----------------------------------------------------------|
-| `id`           | string              | Unique. Use the Wikidata ID when one exists.             |
-| `title`        | string              | Short label shown on the timeline.                       |
-| `start`        | number              | Decimal year. Negative = BCE (−44 = 44 BCE).             |
-| `end`          | number \| null      | Set for periods (rendered as bands), null for points.    |
-| `precision`    | enum                | `day` / `month` / `year` / `decade` / `century`.         |
-| `significance` | 1–5                 | 5 = world-defining, 1 = detail. See §4.                  |
-| `category`     | enum                | Used for colour only (one line, no lanes).               |
-| `summary`      | string              | Short, own words. The full text is fetched live.         |
-| `sources`      | array               | At least one.                                            |
-| `wikidata`     | string \| null      | Key for API lookups.                                     |
-| `wikipedia`    | string \| null      | English article title for the summary API.               |
+| Field          | Type           | Notes                                                 |
+| -------------- | -------------- | ----------------------------------------------------- |
+| `id`           | string         | Unique. Use the Wikidata ID when one exists.          |
+| `title`        | string         | Short label shown on the timeline.                    |
+| `start`        | number         | Decimal year. Negative = BCE (−44 = 44 BCE).          |
+| `end`          | number \| null | Set for periods (rendered as bands), null for points. |
+| `precision`    | enum           | `day` / `month` / `year` / `decade` / `century`.      |
+| `significance` | 1–5            | 5 = world-defining, 1 = detail. See §4.               |
+| `category`     | enum           | Used for colour only (one line, no lanes).            |
+| `summary`      | string         | Short, own words. The full text is fetched live.      |
+| `sources`      | array          | At least one.                                         |
+| `wikidata`     | string \| null | Key for API lookups.                                  |
+| `wikipedia`    | string \| null | English article title for the summary API.            |
 
 Categories (draft): `politics`, `war`, `science`, `culture`, `religion`, `economy`, `exploration`.
 
@@ -60,13 +60,13 @@ Categories (draft): `politics`, `war`, `science`, `culture`, `religion`, `econom
 
 Which events are shown depends on the **visible time span** (years on screen):
 
-| Visible span  | Minimum significance |
-|---------------|----------------------|
-| > 2000 years  | 5                    |
-| 500–2000      | 4                    |
-| 100–500       | 3                    |
-| 20–100        | 2                    |
-| < 20          | 1 (everything)       |
+| Visible span | Minimum significance |
+| ------------ | -------------------- |
+| > 2000 years | 5                    |
+| 500–2000     | 4                    |
+| 100–500      | 3                    |
+| 20–100       | 2                    |
+| < 20         | 1 (everything)       |
 
 After filtering, apply a **collision rule**: if two labels would overlap on screen, keep
 the more significant one (tie-break: the longer-lasting one, then the earlier one). The
@@ -76,7 +76,7 @@ Both steps are pure functions: `(events, viewport) => visibleEvents`. They are f
 unit-tested.
 
 **Known challenge:** far more data exists for modern times than for antiquity. The
-significance scores should be judged *relative to their era*, so the ancient world doesn't
+significance scores should be judged _relative to their era_, so the ancient world doesn't
 look empty. Revisit after the first dataset.
 
 ## 5. Layout & interaction

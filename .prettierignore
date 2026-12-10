@@ -1,0 +1,5 @@
+dist/
+coverage/
+package-lock.json
+# The prototype is a hand-written reference file; keep it as it is.
+prototype/
