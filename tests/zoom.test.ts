@@ -5,8 +5,43 @@ import rawEvents from '../data/events.json';
 import { filterByDetail } from '../src/timeline/detail.ts';
 import { validateEvents } from '../src/timeline/events.ts';
 import { TIME_MAX, TIME_MIN } from '../src/timeline/scale.ts';
-import { transformForRange, zoomRangeFor } from '../src/timeline/zoom.ts';
+import {
+  easeInOut,
+  interpolateRange,
+  transformForRange,
+  zoomRangeFor,
+} from '../src/timeline/zoom.ts';
 import { makeEvent } from './helpers.ts';
+
+describe('easeInOut', () => {
+  it('starts at 0, ends at 1 and passes the middle at 0.5', () => {
+    expect(easeInOut(0)).toBe(0);
+    expect(easeInOut(0.5)).toBe(0.5);
+    expect(easeInOut(1)).toBe(1);
+    expect(easeInOut(0.1)).toBeLessThan(0.1); // slow start
+    expect(easeInOut(0.9)).toBeGreaterThan(0.9); // slow end
+  });
+});
+
+describe('interpolateRange', () => {
+  const all = { start: -3000, end: 2000 };
+  const narrow = { start: 1450, end: 1500 };
+
+  it('starts at `from` and ends at `to`', () => {
+    expect(interpolateRange(all, narrow, 0)).toEqual(all);
+    expect(interpolateRange(all, narrow, 1)).toEqual(narrow);
+  });
+
+  it('changes the width on a log scale: halfway from 5000 to 50 years is 500', () => {
+    const mid = interpolateRange(all, narrow, 0.5);
+    expect(mid.end - mid.start).toBeCloseTo(500);
+  });
+
+  it('moves the centre in a straight line', () => {
+    const mid = interpolateRange(all, narrow, 0.5);
+    expect((mid.start + mid.end) / 2).toBeCloseTo((-500 + 1475) / 2);
+  });
+});
 
 describe('zoomRangeFor', () => {
   it('centres the range on a point event', () => {

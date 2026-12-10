@@ -44,6 +44,31 @@ export function zoomRangeFor(event: TimelineEvent): TimeRange {
   return { start, end: start + span };
 }
 
+/** Slow start, fast middle, slow end: t in 0..1 → 0..1. */
+export function easeInOut(t: number): number {
+  return t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
+}
+
+/**
+ * The range to show at step `t` (0..1) of an animated move from `from` to `to`.
+ *
+ * The centre moves in a straight line, but the *width* changes on a log scale: going
+ * from 5,000 to 500 years takes as long as from 500 to 50. With a straight line the
+ * zoom would rush through the wide views and crawl at the end, where you look closest.
+ */
+export function interpolateRange(from: TimeRange, to: TimeRange, t: number): TimeRange {
+  // exp(log(x)) is not always exactly x, so return the ends as they are: the animation
+  // then lands precisely on the target.
+  if (t <= 0) return { ...from };
+  if (t >= 1) return { ...to };
+  const fromSpan = from.end - from.start;
+  const toSpan = to.end - to.start;
+  const span = Math.exp(Math.log(fromSpan) + (Math.log(toSpan) - Math.log(fromSpan)) * t);
+  const fromCentre = (from.start + from.end) / 2;
+  const centre = fromCentre + ((to.start + to.end) / 2 - fromCentre) * t;
+  return { start: centre - span / 2, end: centre + span / 2 };
+}
+
 /**
  * The d3-zoom transform (zoom factor k, pan offset x) that shows `range`
  * on a screen `width` pixels wide.

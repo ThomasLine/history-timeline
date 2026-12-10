@@ -3,7 +3,7 @@ import { select } from 'd3-selection';
 import { zoom, zoomIdentity, type ZoomTransform } from 'd3-zoom';
 import rawEvents from '../data/events.json';
 import { DEFAULT_BAND_LAYOUT, layoutBands } from './timeline/bands.ts';
-import { filterByDetail, minSignificance } from './timeline/detail.ts';
+import { filterByDetail, minSignificance, type TimeRange } from './timeline/detail.ts';
 import { validateEvents } from './timeline/events.ts';
 import { formatYear } from './timeline/format.ts';
 import { DEFAULT_LAYOUT, layoutLabels } from './timeline/layout.ts';
@@ -11,7 +11,7 @@ import { createCanvasMeasurer } from './timeline/measure.ts';
 import { geometry, renderTimeline } from './timeline/render.ts';
 import { MAX_ZOOM, TIME_MAX, TIME_MIN } from './timeline/scale.ts';
 import type { TimelineEvent } from './timeline/types.ts';
-import { transformForRange, zoomRangeFor } from './timeline/zoom.ts';
+import { easeInOut, interpolateRange, transformForRange, zoomRangeFor } from './timeline/zoom.ts';
 import { createWikipediaClient } from './api/wikipedia.ts';
 import { createDetailPanel } from './ui/panel.ts';
 import './style.css';
@@ -53,15 +53,61 @@ function selectEvent(event: TimelineEvent | null): void {
 }
 
 function zoomToEvent(event: TimelineEvent): void {
-  const { k, x } = transformForRange(zoomRangeFor(event), width);
+  animateTo(zoomRangeFor(event));
+}
+
+/** The time range on screen right now. */
+function currentRange(): TimeRange {
+  const [start, end] = transform.rescaleX(baseX).domain() as [number, number];
+  return { start, end };
+}
+
+/** Jump straight to a time range. */
+function showRange(range: TimeRange): void {
+  const { k, x } = transformForRange(range, width);
   // Setting the transform through d3-zoom keeps its internal state in sync, so
   // the next wheel or drag continues from here. It fires 'zoom', which redraws.
   svg.call(zoomBehavior.transform, zoomIdentity.translate(x, 0).scale(k));
 }
 
+const ANIMATION_MS = 700;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let animationFrame = 0;
+
+function stopAnimation(): void {
+  cancelAnimationFrame(animationFrame);
+  animationFrame = 0;
+}
+
+/**
+ * Move smoothly to a time range, so you can see where you're going. Each frame asks
+ * interpolateRange (src/timeline/zoom.ts) where to be, and requestAnimationFrame calls
+ * us again just before the browser paints the next frame. People who ask their system
+ * for reduced motion get the jump without the animation.
+ */
+function animateTo(target: TimeRange): void {
+  stopAnimation();
+  if (reducedMotion.matches) {
+    showRange(target);
+    return;
+  }
+  const from = currentRange();
+  const startTime = performance.now();
+  const step = (now: number) => {
+    const t = Math.min(1, (now - startTime) / ANIMATION_MS);
+    showRange(interpolateRange(from, target, easeInOut(t)));
+    animationFrame = t < 1 ? requestAnimationFrame(step) : 0;
+  };
+  animationFrame = requestAnimationFrame(step);
+}
+
 const zoomBehavior = zoom<SVGSVGElement, unknown>()
   // From all of history (k = 1) down to MIN_SPAN years.
   .scaleExtent([1, MAX_ZOOM])
+  // A wheel or drag (an event with a `sourceEvent`) takes over from a running animation.
+  .on('start', (event: { sourceEvent: Event | null }) => {
+    if (event.sourceEvent) stopAnimation();
+  })
   .on('zoom', (event: { transform: ZoomTransform }) => {
     transform = event.transform;
     draw();
