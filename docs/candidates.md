@@ -1,5 +1,8 @@
 # M5 candidate events
 
+> **Status: reviewed 2026-12-10. All candidates and both re-scorings were accepted and are
+> in `data/events.json`.** Kept as a record of why each event was added (decision 0006).
+
 Proposed additions to fill the gaps found by `tests/dataset.test.ts`, and to make the
 dataset tell world history rather than mostly European history. Scores follow
 `docs/significance.md` (judged relative to the era).

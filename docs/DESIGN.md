@@ -78,7 +78,8 @@ unit-tested.
 
 **Known challenge:** far more data exists for modern times than for antiquity. The
 significance scores should be judged _relative to their era_, so the ancient world doesn't
-look empty. Revisit after the first dataset.
+look empty. Done in M5: see `docs/significance.md` for the scale and
+`tests/dataset.test.ts` for the density rules (decision 0006).
 
 ## 5. Layout & interaction
 
@@ -114,6 +115,7 @@ horizontal timeline always gets the full screen width:
 ## 7. Data strategy
 
 1. Hand-curate ~50 events (significance 4–5) to learn the history and test the design.
+   Done in M5: 78 events, reviewed by the owner, scored with `docs/significance.md`.
 2. Then build a Wikidata script that proposes more events. The owner reviews them before
    they are merged into `events.json`.
 
@@ -141,9 +143,10 @@ horizontal timeline always gets the full screen width:
 - [x] Category `disaster` added (M4) for pandemics and collapses.
 - [x] Pinch zoom works on touch screens (d3-zoom, since M1); the layout adapts to phone
       width. Not yet tested on a real device.
+- [x] Significance thresholds in §4 stay fixed (M5). A sparser ancient world is fine; the
+      data was rebalanced instead (decision 0006).
 
 ## 10. Open questions
 
-- [ ] Significance thresholds in §4: tune after M2 with real data.
 - [ ] Overview strip and era shortcuts (§5): not yet assigned to a milestone.
 - [ ] Search / jump to year?
