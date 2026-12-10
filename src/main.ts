@@ -61,6 +61,9 @@ const panel = createDetailPanel(document.querySelector<HTMLElement>('#panel')!, 
     zoomToEvent(event);
   },
   onClose: () => selectEvent(null),
+  // Just the event: whoever opens the link gets it zoomed to fit their screen.
+  linkTo: (event) =>
+    location.origin + location.pathname + formatHash({ range: null, eventId: event.id }),
 });
 
 const eraButtons = createEraButtons(document.querySelector<HTMLElement>('#eras')!, ERAS, (era) => {

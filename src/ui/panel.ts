@@ -6,6 +6,8 @@ export interface DetailPanelOptions {
   getSummary: (title: string) => Promise<WikipediaSummary>;
   onZoomTo: (event: TimelineEvent) => void;
   onClose: () => void;
+  /** A link that opens the timeline at this event. */
+  linkTo: (event: TimelineEvent) => string;
 }
 
 /** Create an element with a class and (plain) text. */
@@ -28,6 +30,28 @@ const capitalise = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
  * The detail strip at the bottom of the page (docs/DESIGN.md §5).
  * Call `show(event)` to fill it, `show(null)` for the empty state.
  */
+/**
+ * "Copy link": puts a link to the event on the clipboard and says "Copied" for a moment.
+ * The clipboard API only works on https or localhost, and can be refused; then the
+ * button says so instead of failing silently.
+ */
+function copyLinkButton(url: string): HTMLButtonElement {
+  const button = el('button', '', 'Copy link');
+  button.type = 'button';
+  let timer = 0;
+  button.addEventListener('click', () => {
+    navigator.clipboard
+      .writeText(url)
+      .then(() => (button.textContent = 'Copied ✓'))
+      .catch(() => (button.textContent = "Couldn't copy"))
+      .finally(() => {
+        clearTimeout(timer);
+        timer = window.setTimeout(() => (button.textContent = 'Copy link'), 2000);
+      });
+  });
+  return button;
+}
+
 export function createDetailPanel(root: HTMLElement, options: DetailPanelOptions) {
   let current: TimelineEvent | null = null;
 
@@ -68,7 +92,7 @@ export function createDetailPanel(root: HTMLElement, options: DetailPanelOptions
     const zoomButton = el('button', 'primary', 'Zoom to this');
     zoomButton.type = 'button';
     zoomButton.addEventListener('click', () => options.onZoomTo(event));
-    actions.append(zoomButton);
+    actions.append(zoomButton, copyLinkButton(options.linkTo(event)));
     for (const source of event.sources) {
       const link = el('a', '', `${source.name} ↗`);
       link.href = source.url;
