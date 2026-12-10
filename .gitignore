@@ -1,0 +1,25 @@
+# Dependencies (recreated with `npm install`)
+node_modules/
+
+# Build output (recreated with `npm run build`)
+dist/
+
+# Test coverage reports
+coverage/
+
+# Logs
+*.log
+
+# Local environment files (may contain secrets)
+.env
+.env.*
+
+# Editor and OS clutter
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Claude Code personal settings
+.claude/settings.local.json

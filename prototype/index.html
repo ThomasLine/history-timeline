@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" data-style="museum">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>History timeline prototype</title>
+<meta name="claude:search" content="A clickable prototype of a zoomable world-history timeline. Scroll to zoom and drag to pan; the most significant events show when zoomed out and more detail appears as you zoom in. Click an event to see a summary and source link, and switch between three visual styles. Resembles a wall chronology or an interactive history chart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Libre+Caslon+Text:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning tool, calm and precise
+   IDEA a printed wall chronology you can zoom into
+   PICTURE the timeline itself, filling the screen
+   COLOUR three switchable styles: Swiss (white/black/red), Atlas (night), Museum (stone/teal)
+   TYPE Archivo / Space Grotesk + Inter / Libre Caslon + Source Sans
+   LAYOUT bar on top, timeline fills, detail panel right; bottom sheet on phones */
+[data-style=swiss]{color-scheme:light;--bg:#fff;--ink:#111;--mute:#6b6b6b;--line:#111;--accent:#e4002b;--panel:#f4f4f4;--fd:'Archivo',system-ui,sans-serif;--fb:'Archivo',system-ui,sans-serif;--st:112%;--r:2px;--c-politics:#111;--c-war:#e4002b;--c-science:#0057b8;--c-culture:#8b5cf6;--c-religion:#a16207;--c-economy:#15803d;--c-exploration:#0891b2;--c-disaster:#525252}
+[data-style=atlas]{color-scheme:dark;--bg:#11171b;--ink:#ecebe4;--mute:#8f999e;--line:#3a464d;--accent:#ff6f59;--panel:#182026;--fd:'Space Grotesk',system-ui,sans-serif;--fb:'Inter',system-ui,sans-serif;--st:100%;--r:8px;--c-politics:#d9d7cf;--c-war:#ff6f59;--c-science:#6fb7ff;--c-culture:#c9a7ff;--c-religion:#e8c872;--c-economy:#7ed69b;--c-exploration:#5fd3d0;--c-disaster:#a3acb1}
+[data-style=museum]{color-scheme:light;--bg:#ece6dc;--ink:#20282b;--mute:#6a665f;--line:#20282b;--accent:#1f6f78;--panel:#e2dacd;--fd:'Libre Caslon Text',Georgia,serif;--fb:'Source Sans 3',system-ui,sans-serif;--st:100%;--r:0;--c-politics:#20282b;--c-war:#9b2c2c;--c-science:#1f6f78;--c-culture:#6b4e8a;--c-religion:#8a6d1f;--c-economy:#3f6b3a;--c-exploration:#2f5d8a;--c-disaster:#5f5a52}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--fb);display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:12px max(2vw,16px);border-bottom:2px solid var(--line)}
+h1{font:800 clamp(22px,2.6vw,30px)/1.05 var(--fd);font-stretch:var(--st);letter-spacing:-.02em;margin:0}
+[data-style=museum] h1{font-weight:700}
+.seg{display:flex;border:1.5px solid var(--ink);border-radius:var(--r);overflow:hidden}
+.seg button{font-size:14px;font-weight:500;padding:0 14px;height:36px;border:0;background:transparent;cursor:pointer}
+.seg button+button{border-left:1.5px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.opts{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute)}
+.opts label{display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
+.opts input{accent-color:var(--accent)}
+.opts input[type=range]{width:100px}
+.opts input[type=checkbox]{width:18px;height:18px}
+.hud{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.hud b{color:var(--ink);font-weight:600}
+.lad{display:flex;gap:3px;align-items:center}
+.lad i{width:22px;height:22px;display:grid;place-items:center;font:600 13px/1 var(--fb);font-style:normal;border:1.5px solid var(--mute);border-radius:var(--r);color:var(--mute)}
+.lad i.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.help{position:relative}
+.help summary{list-style:none;height:36px;padding:0 14px;display:flex;align-items:center;border:1.5px solid var(--ink);border-radius:var(--r);font-size:14px;font-weight:500;cursor:pointer}
+.help summary::-webkit-details-marker{display:none}
+.help[open] summary{background:var(--ink);color:var(--bg)}
+.pop{position:absolute;top:44px;left:0;width:min(340px,88vw);background:var(--panel);border:1.5px solid var(--line);padding:16px 18px;z-index:10;box-shadow:0 8px 24px rgb(0 0 0/.15)}
+.leg h3{font:600 15px var(--fb);margin:0 0 6px}
+.leg p{font-size:14px;color:var(--mute);margin:0 0 12px}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;font-size:14px;list-style:none;padding:0;margin:0}
+.cats li{display:flex;align-items:center;gap:8px}
+</style>
+<header class="bar">
+  <h1>History timeline</h1>
+  <div class="seg" role="group" aria-label="Visual style">
+    <button data-s="swiss" aria-pressed="true">Swiss</button>
+    <button data-s="atlas" aria-pressed="false">Atlas</button>
+    <button data-s="museum" aria-pressed="false">Museum</button>
+  </div>
+  <div class="opts">
+    <label>Zoom speed <input type="range" id="spd" min="0.4" max="2.5" step="0.1" value="1"></label>
+    <label><input type="checkbox" id="gh"> Show hidden events</label>
+  </div>
+  <details class="help"><summary>How it works</summary><div class="pop leg" id="leg"></div></details>
+  <div class="hud" aria-live="polite">
+    <span id="range"></span>
+    <span class="lad" title="Minimum significance shown at this zoom level"><span>Min. significance</span><span id="lad" class="lad"></span></span>
+    <span id="count"></span>
+  </div>
+</header>
+
+<style>
+.main{display:grid;grid-template-rows:minmax(0,1fr) auto auto;min-height:0}
+.fig{position:relative;min-height:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;overflow:hidden}
+.fig.drag{cursor:grabbing}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.grid{stroke:var(--ink);opacity:.07}
+.tick{stroke:var(--line);stroke-width:1.5}
+.axis{stroke:var(--line);stroke-width:2}
+.tl{fill:var(--mute);font:13px var(--fb)}
+.tl.maj{fill:var(--ink);font-weight:600}
+.hit{fill:transparent}
+.ev{cursor:pointer}
+.stem{stroke:var(--ink);opacity:.3}
+.s5 .stem,.s4 .stem{opacity:.55}
+.lbl{fill:var(--ink);font-family:var(--fd)}
+.s5 .lbl{font-size:17px;font-weight:700}
+.s4 .lbl{font-size:15px;font-weight:600}
+.s3 .lbl{font-size:14px;font-weight:500}
+.s2 .lbl,.s1 .lbl{font-size:13px;font-weight:400}
+.s2 .lbl,.s1 .lbl{fill:var(--mute)}
+.ev:hover .lbl,.ev.sel .lbl{fill:var(--accent)}
+.ev.sel .ring{stroke:var(--accent);stroke-width:2;fill:none}
+.band{cursor:pointer}
+.band rect{opacity:.9}
+.band:hover rect{opacity:1}
+.band.sel rect{stroke:var(--accent);stroke-width:2.5;opacity:1}
+.band .in{fill:var(--bg);stroke:none;font:600 13px var(--fb)}
+.band .out{fill:var(--ink);font:500 13px var(--fb)}
+.ghost{stroke:var(--mute);stroke-width:1.5;opacity:.7}
+.zoom{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;border:1.5px solid var(--ink);border-radius:var(--r);background:var(--bg);font-size:20px;font-weight:600;cursor:pointer}
+.zoom button:hover{background:var(--ink);color:var(--bg)}
+.zoom .rs{font-size:13px}
+.hint{position:absolute;left:16px;bottom:10px;right:76px;font-size:13px;color:var(--mute);pointer-events:none}
+.nav{border-top:1.5px solid var(--line);padding:8px max(2vw,16px) 10px;display:grid;gap:8px}
+.eras{display:flex;gap:6px;overflow-x:auto;align-items:center;font-size:14px;color:var(--mute)}
+.eras span{flex:none;margin-right:4px}
+.eras button{flex:none;height:34px;padding:0 12px;border:1.5px solid var(--line);border-radius:var(--r);background:transparent;font-size:14px;cursor:pointer;white-space:nowrap}
+.eras button:hover{background:var(--ink);color:var(--bg)}
+.mini{position:relative;height:46px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.mini svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mm-l{fill:var(--mute);font:13px var(--fb);stroke:none}
+.mm-v{fill:var(--accent);fill-opacity:.16;stroke:var(--accent);stroke-width:2}
+#panel{border-top:2px solid var(--line);background:var(--panel);overflow:auto;max-height:34vh;padding:16px max(2vw,16px) 18px;position:relative}
+#panel .x{position:absolute;top:6px;right:8px;width:44px;height:44px;border:0;background:transparent;font-size:24px;cursor:pointer;color:var(--mute)}
+.pin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;gap:6px 32px;align-items:start;padding-right:44px}
+.pin p{margin:0 0 8px}
+.empty{margin:0;color:var(--mute);font-size:15px;padding:6px 0}
+#panel h2{font:700 clamp(22px,2.2vw,28px)/1.1 var(--fd);letter-spacing:-.015em;margin:4px 0 10px;text-wrap:balance}
+.meta{margin:0;font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.dot{width:11px;height:11px;border-radius:50%;flex:none}
+.sig{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--mute);margin-bottom:14px}
+.sig i{width:16px;height:8px;background:var(--line);opacity:.25;border-radius:1px}
+.sig i.on{background:var(--accent);opacity:1}
+.sig span{margin-left:8px}
+.acts{display:flex;flex-direction:column;gap:8px}
+.acts button,.acts a{height:44px;padding:0 16px;display:inline-flex;align-items:center;border:1.5px solid var(--ink);border-radius:var(--r);background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;text-decoration:none;cursor:pointer}
+.acts a{background:transparent;color:var(--ink)}
+.pin .note{font-size:14px;color:var(--mute);border-left:3px solid var(--accent);padding:2px 0 2px 12px;margin:0}
+@media(max-width:760px){
+.pin{grid-template-columns:minmax(0,1fr);gap:4px}
+.acts{flex-direction:row;flex-wrap:wrap}
+#panel{max-height:40vh}
+.hud{margin-left:0}
+}
+</style>
+<main class="main">
+  <div class="fig" id="fig" tabindex="0" aria-label="Timeline. Scroll or use plus and minus to zoom, arrow keys to pan.">
+    <svg id="tl" role="img" aria-label="World history timeline"></svg>
+    <div class="zoom">
+      <button id="zin" aria-label="Zoom in">+</button>
+      <button id="zout" aria-label="Zoom out">−</button>
+    </div>
+    <p class="hint">Scroll to zoom · drag to pan · click an event. Sample data: 76 hand-picked events, significance scores are first guesses.</p>
+  </div>
+  <div class="nav">
+    <div class="eras" id="eras"><span>Jump to</span></div>
+    <div class="mini" id="mini" aria-label="Overview of all history. Click or drag to move the view."><svg id="mm"></svg></div>
+  </div>
+  <aside id="panel" aria-label="Event details">
+    <button class="x" id="close" aria-label="Close">×</button>
+    <div id="pb"></div>
+  </aside>
+</main>
+
+<script>
+{
+const CATS=['politics','war','science','culture','religion','economy','exploration','disaster'];
+// [title, start, end, significance, category, date text, Wikipedia title, summary]. Decimal years, negative = BCE.
+const RAW=[
+["Writing is invented in Sumer",-3200,null,5,"culture","c. 3200 BCE","Cuneiform","Scribes in Mesopotamia start pressing wedge-shaped signs into clay, and recorded history begins."],
+["Old Kingdom of Egypt",-2686,-2181,3,"politics","c. 2686–2181 BCE","Old_Kingdom_of_Egypt","The age of the pyramid builders: a strong, centralised state ruled by pharaohs from Memphis."],
+["Great Pyramid of Giza completed",-2560,null,4,"culture","c. 2560 BCE","Great_Pyramid_of_Giza","Built as Pharaoh Khufu's tomb, it was the tallest human-made structure for almost 4,000 years."],
+["Sargon founds the Akkadian Empire",-2334,null,3,"politics","c. 2334 BCE","Sargon_of_Akkad","Often called the first empire: Sargon unites the city-states of Mesopotamia under one ruler."],
+["Code of Hammurabi",-1754,null,3,"politics","c. 1754 BCE","Code_of_Hammurabi","A Babylonian king has nearly 300 laws carved in stone, one of the oldest written legal codes."],
+["Bronze Age collapse",-1200,-1150,3,"disaster","c. 1200–1150 BCE","Bronze_Age_collapse","Within a few decades many Eastern Mediterranean civilisations fall, from the Hittites to Mycenaean Greece."],
+["First Olympic Games",-776,null,3,"culture","776 BCE","Ancient_Olympic_Games","The traditional date of the first games at Olympia, later used by Greeks to count years."],
+["Founding of Rome",-753,null,3,"politics","753 BCE (legend)","Founding_of_Rome","According to legend Romulus founds the city; Romans later counted years from this date."],
+["Confucius is born",-551,null,2,"religion","551 BCE","Confucius","The philosopher whose teachings on ethics and government shape East Asia for millennia."],
+["Athenian democracy",-508,null,4,"politics","508 BCE","Athenian_democracy","Cleisthenes' reforms give male Athenian citizens a direct vote in the assembly."],
+["Battle of Marathon",-490,null,2,"war","490 BCE","Battle_of_Marathon","Athens defeats a Persian invasion force, a defining moment of the Greco-Persian Wars."],
+["Trial and death of Socrates",-399,null,2,"culture","399 BCE","Trial_of_Socrates","Athens sentences the philosopher to death for impiety and corrupting the young."],
+["Conquests of Alexander the Great",-336,-323,4,"war","336–323 BCE","Wars_of_Alexander_the_Great","In thirteen years Alexander builds an empire from Greece to India and spreads Greek culture."],
+["Qin unifies China",-221,null,4,"politics","221 BCE","Qin's_wars_of_unification","Qin Shi Huang becomes the first emperor of a unified China."],
+["Hannibal crosses the Alps",-218,null,2,"war","218 BCE","Hannibal's_crossing_of_the_Alps","Carthage's general marches an army with war elephants into Italy in the Second Punic War."],
+["Han dynasty",-202,220,3,"politics","202 BCE – 220 CE","Han_dynasty","A long golden age for China that opens the Silk Road and gives the Han Chinese their name."],
+["Assassination of Julius Caesar",-43.8,null,4,"politics","15 March 44 BCE","Assassination_of_Julius_Caesar","Senators stab Caesar in Rome, setting off the civil wars that end the Roman Republic."],
+["Roman Empire",-27,476.67,4,"politics","27 BCE – 476 CE","Roman_Empire","From Augustus to the fall of the West, Rome rules the Mediterranean world."],
+["Crucifixion of Jesus",30,null,4,"religion","c. 30–33 CE","Crucifixion_of_Jesus","The execution of Jesus in Jerusalem, the central event of Christianity."],
+["Edict of Milan",313,null,2,"religion","313 CE","Edict_of_Milan","Constantine and Licinius grant tolerance to Christians across the Roman Empire."],
+["Fall of the Western Roman Empire",476.67,null,5,"politics","4 September 476","Fall_of_the_Western_Roman_Empire","The last western emperor is deposed; the date often marks the start of the Middle Ages."],
+["Tang dynasty",618,907,2,"politics","618–907","Tang_dynasty","A cosmopolitan high point of Chinese culture, poetry and trade."],
+["The Hijra",622,null,4,"religion","622","Hijrah","Muhammad moves from Mecca to Medina: year one of the Islamic calendar."],
+["Viking raid on Lindisfarne",793.44,null,3,"war","8 June 793","Lindisfarne","The attack on an English monastery is usually taken as the start of the Viking Age."],
+["Charlemagne crowned emperor",800.98,null,3,"politics","25 December 800","Charlemagne","The pope crowns the Frankish king emperor in Rome, reviving the idea of a western empire."],
+["Leif Erikson reaches North America",1000,null,2,"exploration","c. 1000","Leif_Erikson","Norse explorers land in Vinland, about five centuries before Columbus."],
+["East–West Schism",1054.54,null,3,"religion","16 July 1054","East–West_Schism","Christianity splits into the Catholic West and the Orthodox East."],
+["Norman conquest of England",1066.79,null,3,"war","14 October 1066","Norman_Conquest","William of Normandy wins at Hastings and takes the English crown."],
+["First Crusade",1096,1099.54,3,"war","1096–1099","First_Crusade","Western European armies march east and capture Jerusalem in 1099."],
+["Mongol Empire",1206,1368,4,"politics","1206–1368","Mongol_Empire","Genghis Khan and his heirs build the largest contiguous land empire in history."],
+["Magna Carta",1215.45,null,3,"politics","15 June 1215","Magna_Carta","English barons force King John to accept that the king too is bound by law."],
+["Black Death",1347,1352,5,"disaster","1347–1351","Black_Death","Plague kills perhaps a third to half of Europe's population within a few years."],
+["Ming dynasty",1368,1644,2,"politics","1368–1644","Ming_dynasty","After Mongol rule ends, the Ming rebuild the Great Wall and send fleets across the Indian Ocean."],
+["Renaissance",1400,1600,3,"culture","c. 1400–1600","Renaissance","A revival of classical art and learning that starts in Italy and spreads across Europe."],
+["Gutenberg's printing press",1440,null,5,"science","c. 1440","Printing_press","Movable-type printing makes books cheap and spreads ideas faster than ever before."],
+["Fall of Constantinople",1453.41,null,4,"war","29 May 1453","Fall_of_Constantinople","The Ottomans take the city, ending the Byzantine Empire after more than a thousand years."],
+["Columbus reaches the Americas",1492.78,null,5,"exploration","12 October 1492","Voyages_of_Christopher_Columbus","The first lasting contact between Europe and the Americas, with huge consequences for both."],
+["Vasco da Gama reaches India",1498.38,null,2,"exploration","20 May 1498","Vasco_da_Gama","The first sea route from Europe to Asia around Africa opens."],
+["The Reformation begins",1517.83,null,4,"religion","31 October 1517","Ninety-five_Theses","Martin Luther's 95 theses challenge the Church and split Western Christianity."],
+["Magellan's circumnavigation",1519.72,1522.68,2,"exploration","1519–1522","Magellan_expedition","The first voyage around the world; one of five ships makes it home."],
+["Copernicus puts the Sun at the centre",1543,null,3,"science","1543","Copernican_heliocentrism","Copernicus publishes his model with the Earth orbiting the Sun."],
+["Thirty Years' War",1618.39,1648.81,3,"war","1618–1648","Thirty_Years'_War","A devastating war in Central Europe, ended by the Peace of Westphalia."],
+["Newton's Principia",1687.5,null,3,"science","1687","Philosophiæ_Naturalis_Principia_Mathematica","Newton sets out the laws of motion and universal gravitation."],
+["Industrial Revolution",1760,1840,5,"economy","c. 1760–1840","Industrial_Revolution","Steam power and factories transform how goods are made, starting in Britain."],
+["US Declaration of Independence",1776.51,null,4,"politics","4 July 1776","United_States_Declaration_of_Independence","Thirteen American colonies declare themselves independent of Britain."],
+["French Revolution",1789.53,1799.86,5,"politics","1789–1799","French_Revolution","The storming of the Bastille starts a revolution that ends the monarchy and spreads ideas of rights and citizenship."],
+["Norway's constitution",1814.37,null,1,"politics","17 May 1814","Constitution_of_Norway","Norway adopts one of the oldest written constitutions still in force."],
+["Battle of Waterloo",1815.46,null,3,"war","18 June 1815","Battle_of_Waterloo","Napoleon's final defeat ends more than two decades of war in Europe."],
+["Darwin's On the Origin of Species",1859.9,null,3,"science","24 November 1859","On_the_Origin_of_Species","Darwin explains evolution by natural selection."],
+["American Civil War",1861.28,1865.27,3,"war","1861–1865","American_Civil_War","The Union defeats the Confederacy, and slavery is abolished in the United States."],
+["Norway leaves the union with Sweden",1905.43,null,1,"politics","7 June 1905","Dissolution_of_the_union_between_Norway_and_Sweden","The Storting dissolves the union and Norway becomes fully independent."],
+["Franz Ferdinand assassinated",1914.49,null,2,"politics","28 June 1914","Assassination_of_Archduke_Franz_Ferdinand","The killing in Sarajevo triggers the crisis that leads to the First World War."],
+["First World War",1914.57,1918.86,5,"war","1914–1918","World_War_I","Industrialised war between the great powers kills around 20 million people."],
+["Battle of the Somme",1916.5,1916.88,1,"war","July–November 1916","Battle_of_the_Somme","One of the bloodiest battles in history, with over a million casualties."],
+["Russian Revolution",1917.85,null,4,"politics","7 November 1917","October_Revolution","The Bolsheviks seize power in Russia, leading to the Soviet Union."],
+["Wall Street Crash",1929.82,null,3,"economy","29 October 1929","Wall_Street_crash_of_1929","The stock market collapse opens the Great Depression."],
+["Second World War",1939.67,1945.67,5,"war","1939–1945","World_War_II","The deadliest conflict in history, with an estimated 70–85 million dead."],
+["Germany invades Norway",1940.27,null,2,"war","9 April 1940","Norwegian_campaign","German forces attack Norway and Denmark; Norway is occupied until 1945."],
+["Operation Barbarossa",1941.47,null,2,"war","22 June 1941","Operation_Barbarossa","Germany invades the Soviet Union, opening the largest land front in history."],
+["Attack on Pearl Harbor",1941.93,null,2,"war","7 December 1941","Attack_on_Pearl_Harbor","Japan strikes the US Pacific Fleet, bringing the United States into the war."],
+["Battle of Stalingrad",1942.64,1943.09,2,"war","1942–1943","Battle_of_Stalingrad","The German defeat at Stalingrad turns the tide on the Eastern Front."],
+["D-Day",1944.43,null,2,"war","6 June 1944","Normandy_landings","Allied forces land in Normandy and open a western front."],
+["Victory in Europe",1945.35,null,2,"war","8 May 1945","Victory_in_Europe_Day","Germany's unconditional surrender ends the war in Europe."],
+["Hiroshima and Nagasaki",1945.6,null,3,"war","6 and 9 August 1945","Atomic_bombings_of_Hiroshima_and_Nagasaki","The first and only use of nuclear weapons in war."],
+["United Nations founded",1945.81,null,3,"politics","24 October 1945","United_Nations","Fifty-one countries found an organisation to keep international peace."],
+["Cold War",1947.2,1991.98,4,"politics","1947–1991","Cold_War","A long standoff between the US and the Soviet Union, fought through arms races and proxy wars."],
+["India and Pakistan independent",1947.62,null,3,"politics","15 August 1947","Partition_of_India","British rule ends and the subcontinent is partitioned, displacing millions."],
+["People's Republic of China",1949.75,null,3,"politics","1 October 1949","Chinese_Communist_Revolution","Mao Zedong proclaims the People's Republic after the civil war."],
+["Sputnik",1957.76,null,2,"science","4 October 1957","Sputnik_1","The Soviet Union launches the first artificial satellite and the space race begins."],
+["Moon landing",1969.55,null,4,"science","20 July 1969","Apollo_11","Apollo 11 lands; Neil Armstrong and Buzz Aldrin walk on the Moon."],
+["Fall of the Berlin Wall",1989.86,null,4,"politics","9 November 1989","Fall_of_the_Berlin_Wall","The border opens in Berlin, and communist rule in Eastern Europe collapses."],
+["World Wide Web goes public",1991.6,null,3,"science","August 1991","World_Wide_Web","Tim Berners-Lee's web opens to everyone and changes how the world shares information."],
+["Soviet Union dissolved",1991.98,null,3,"politics","26 December 1991","Dissolution_of_the_Soviet_Union","The USSR breaks up into fifteen independent states."],
+["September 11 attacks",2001.69,null,3,"war","11 September 2001","September_11_attacks","Al-Qaeda attacks in the US kill nearly 3,000 and lead to wars in Afghanistan and Iraq."],
+["Global financial crisis",2008.7,null,2,"economy","15 September 2008","2008_financial_crisis","The collapse of Lehman Brothers sets off the worst financial crisis since the 1930s."],
+["COVID-19 pandemic",2020.19,2023.35,3,"disaster","2020–2023","COVID-19_pandemic","A coronavirus pandemic disrupts the whole world; the WHO emergency lasts from 2020 to May 2023."]
+];
+const E=RAW.map((a,i)=>({id:i,title:a[0],start:a[1],end:a[2],sig:a[3],cat:a[4],when:a[5],wiki:a[6],summary:a[7]}));
+const MIN=-3400,MAX=2030,MINSPAN=0.25,MAXSPAN=MAX-MIN;
+const SZ={5:17,4:15,3:14,2:13,1:13},WT={5:700,4:600,3:500,2:400,1:400};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const root=document.documentElement,fig=document.getElementById('fig'),svg=document.getElementById('tl'),pb=document.getElementById('pb'),panelEl=document.getElementById('panel');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,x0=MIN,k=1,sel=E[20],speed=1,ghosts=false,pending=0,anim=0,fontD='sans-serif';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const span=()=>W/k;
+const X=y=>(y-x0)*k;
+// Level of detail: the wider the visible span, the higher the significance needed (DESIGN.md §4)
+const minSig=s=>s>2000?5:s>500?4:s>100?3:s>20?2:1;
+function clampView(){const s=Math.min(Math.max(W/k,MINSPAN),MAXSPAN);k=W/s;x0=Math.min(Math.max(x0,MIN),MAX-s)}
+function zoomAt(mx,f){const a=x0+mx/k;const s=Math.min(Math.max(W/(k*f),MINSPAN),MAXSPAN);k=W/s;x0=a-mx/k;clampView()}
+const cx=document.createElement('canvas').getContext('2d');const wc=new Map();
+function tw(t,sz,wt){const key=fontD+sz+wt+t;let v=wc.get(key);if(v==null){cx.font=`${wt} ${sz}px ${fontD}`;v=cx.measureText(t).width;wc.set(key,v)}return v}
+function fmtYear(y,s){if(y<0)return `${-y} BCE`;return (x0<0&&s>300&&y>0)?`${y} CE`:`${y}`}
+function ticks(s){
+  const ideal=s/Math.max(3,W/110),T=[];
+  if(ideal>=1){
+    let st=2000;for(const v of [2000,1000,500,200,100,50,20,10,5,2,1])if(v>=ideal)st=v;
+    for(let y=Math.ceil(x0/st)*st;y<=x0+s;y+=st)T.push({y,label:fmtYear(y,s),major:y%(st*5)===0});
+  }else{
+    let st=1;const im=ideal*12;for(const v of [6,3,2,1])if(v>=im)st=v;
+    for(let m=Math.ceil(x0*12/st)*st;m/12<=x0+s;m+=st){const yr=Math.floor(m/12),mi=((m%12)+12)%12;T.push({y:m/12,label:mi===0?fmtYear(yr,s):MON[mi],major:mi===0})}
+  }
+  return T;
+}
+function draw(){
+  if(!W)return;
+  const s=span(),ms=minSig(s),ax=Math.round(H*.58),out=[];
+  for(const t of ticks(s)){const x=X(t.y).toFixed(1);out.push(`<line class="grid" x1="${x}" x2="${x}" y1="0" y2="${H}"/><line class="tick" x1="${x}" x2="${x}" y1="${ax}" y2="${ax+7}"/><text class="tl${t.major?' maj':''}" x="${+x+4}" y="${ax+22}">${t.label}</text>`)}
+  out.push(`<line class="axis" x1="0" x2="${W}" y1="${ax}" y2="${ax}"/>`);
+  const lo=x0-s*.02,hi=x0+s*1.02,inView=E.filter(e=>(e.end??e.start)>=lo&&e.start<=hi),shown=new Set();
+  // Points: most significant first, each into the lowest free label row; no room = hidden (collision rule)
+  const rowH=30,rows=Math.max(1,Math.floor((ax-34)/rowH)),occ=Array.from({length:rows},(_,i)=>(ax-26-i*rowH)<112?[[W-66,W+1e4]]:[]),P=[];
+  inView.filter(e=>e.end==null&&e.sig>=ms).sort((a,b)=>b.sig-a.sig||a.start-b.start).forEach(e=>{
+    // Label starts at its stem, but is pushed inward so it never leaves the screen
+    const x=X(e.start),w=tw(e.title,SZ[e.sig],WT[e.sig])+12,a=Math.min(Math.max(x-3,4),Math.max(4,W-8-w)),b=a+w;
+    const r=occ.findIndex(o=>!o.some(([p,q])=>a<q+6&&b>p-6));
+    if(r<0)return;occ[r].push([a,b]);P.push({e,x,w,r,a});shown.add(e.id)});
+  // Periods: bands below the axis, label inside if it fits, else beside it if there's room
+  const by=ax+34,bh=22,bg=6,prow=Math.max(1,Math.floor((H-by-40)/(bh+bg))),pocc=Array.from({length:prow},()=>[]),B=[];
+  inView.filter(e=>e.end!=null&&e.sig>=ms).sort((a,b)=>b.sig-a.sig||(b.end-b.start)-(a.end-a.start)).forEach(e=>{
+    const x1=Math.max(X(e.start),-4),x2=Math.min(X(e.end),W+4);if(x2-x1<3)return;
+    const lw=tw(e.title,13,600)+18,inside=x2-x1>=lw,ext=inside?x2:x2+lw;
+    let r=-1,lab=inside?'in':'out';
+    if(inside||ext<W)r=pocc.findIndex(o=>!o.some(([p,q])=>x1<q+4&&ext>p-4));
+    if(r<0){lab='';r=pocc.findIndex(o=>!o.some(([p,q])=>x1<q+4&&x2>p-4))}
+    if(r<0)return;pocc[r].push([x1,lab?ext:x2]);B.push({e,x1,x2,r,lab});shown.add(e.id)});
+  for(const b of B){const e=b.e,y=by+b.r*(bh+bg),lx=b.lab==='in'?Math.max(b.x1,0)+8:b.x2+6;
+    out.push(`<g class="band${sel===e?' sel':''}" data-id="${e.id}"><title>${esc(e.title)} (${esc(e.when)})</title><rect x="${b.x1.toFixed(1)}" y="${y}" width="${(b.x2-b.x1).toFixed(1)}" height="${bh}" rx="3" style="fill:var(--c-${e.cat})"/>${b.lab?`<text class="${b.lab}" x="${lx.toFixed(1)}" y="${y+16}">${esc(e.title)}</text>`:''}</g>`)}
+  if(ghosts)for(const e of inView)if(!shown.has(e.id)){const x=X(e.start).toFixed(1);out.push(`<line class="ghost" x1="${x}" x2="${x}" y1="${ax-5}" y2="${ax+5}"/>`)}
+  P.sort((a,b)=>b.r-a.r);
+  for(const p of P){const e=p.e,y=ax-26-p.r*rowH,dr=1.5+e.sig*.9,tx=p.a+9,hx=p.a;
+    out.push(`<g class="ev s${e.sig}${sel===e?' sel':''}" data-id="${e.id}"><rect class="hit" x="${hx.toFixed(1)}" y="${y-18}" width="${(p.w+3).toFixed(1)}" height="${ax-y+24}"/><line class="stem" x1="${p.x.toFixed(1)}" x2="${p.x.toFixed(1)}" y1="${ax}" y2="${y+5}"/><circle cx="${p.x.toFixed(1)}" cy="${ax}" r="${dr}" style="fill:var(--c-${e.cat})"/>${sel===e?`<circle class="ring" cx="${p.x.toFixed(1)}" cy="${ax}" r="${dr+4}"/>`:''}<text class="lbl" x="${tx.toFixed(1)}" y="${y}">${esc(e.title)}</text></g>`)}
+  svg.innerHTML=out.join('');
+  drawMini();
+  document.getElementById('range').innerHTML=`<b>${fmtYear(Math.floor(x0),s)} – ${fmtYear(Math.floor(x0+s),s)}</b> · ${s>=2?Math.round(s).toLocaleString('en')+' years':Math.max(1,Math.round(s*12))+' months'}`;
+  document.getElementById('lad').innerHTML=[1,2,3,4,5].map(i=>`<i class="${i>=ms?'on':''}">${i}</i>`).join('');
+  document.getElementById('count').textContent=`Showing ${shown.size} of ${E.length}`;
+}
+// Overview strip: all of history at once, with the current view as a window you can drag
+const mini=document.getElementById('mini'),mm=document.getElementById('mm');
+function drawMini(){
+  const MW=mini.clientWidth,MH=mini.clientHeight;if(!MW)return;const m=MW/MAXSPAN,MX=y=>(y-MIN)*m,o=[];
+  for(const y of [-3000,-2000,-1000,0,1000,2000]){const x=MX(y);o.push(`<line x1="${x}" x2="${x}" y1="0" y2="${MH}" class="grid"/><text class="mm-l" x="${x+4}" y="13">${y<0?-y+' BCE':y===0?'0':y}</text>`)}
+  for(const e of E){const x=MX(e.start),h=4+e.sig*4;
+    o.push(e.end!=null?`<rect x="${x.toFixed(1)}" y="${MH-5}" width="${Math.max(2,(e.end-e.start)*m).toFixed(1)}" height="5" style="fill:var(--c-${e.cat})" opacity=".8"/>`:`<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${MH}" y2="${MH-h}" style="stroke:var(--c-${e.cat})" stroke-width="1.5" opacity=".75"/>`)}
+  const vw=Math.max(8,span()*m),vx=Math.min(Math.max(MX(x0),0),MW-vw);
+  o.push(`<rect class="mm-v" x="${vx.toFixed(1)}" y="1" width="${vw.toFixed(1)}" height="${MH-2}" rx="2"/>`);
+  mm.innerHTML=o.join('');
+}
+function centerAt(clientX){const r=mini.getBoundingClientRect(),c=MIN+(clientX-r.left)/r.width*MAXSPAN;cancelAnimationFrame(anim);x0=c-span()/2;clampView();req()}
+let miniDrag=false;
+mini.addEventListener('pointerdown',ev=>{mini.setPointerCapture(ev.pointerId);miniDrag=true;centerAt(ev.clientX)});
+mini.addEventListener('pointermove',ev=>{if(miniDrag)centerAt(ev.clientX)});
+const mup=()=>{miniDrag=false};mini.addEventListener('pointerup',mup);mini.addEventListener('pointercancel',mup);
+const ERAS=[["Ancient world",-3300,-500],["Classical",-800,600],["Middle Ages",476,1500],["Early modern",1450,1800],["Modern",1750,2030],["20th century",1900,2030],["All",MIN,MAX]];
+const erasEl=document.getElementById('eras');
+erasEl.insertAdjacentHTML('beforeend',ERAS.map((r,i)=>`<button data-i="${i}">${r[0]}</button>`).join(''));
+erasEl.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){const r=ERAS[+b.dataset.i];zoomTo(r[1],r[2])}});
+const req=()=>{if(!pending)pending=requestAnimationFrame(()=>{pending=0;draw()})};
+function zoomTo(a,b){
+  cancelAnimationFrame(anim);const s1=span(),c1=x0+s1/2,s2=Math.min(Math.max(b-a,MINSPAN),MAXSPAN),c2=(a+b)/2;
+  if(reduce){k=W/s2;x0=c2-s2/2;clampView();draw();return}
+  const t0=performance.now(),D=700;
+  const step=t=>{let u=Math.min(1,(t-t0)/D);u=u<.5?2*u*u:1-Math.pow(2-2*u,2)/2;const sc=Math.exp(Math.log(s1)+(Math.log(s2)-Math.log(s1))*u);k=W/sc;x0=c1+(c2-c1)*u-sc/2;clampView();draw();if(u<1)anim=requestAnimationFrame(step)};
+  anim=requestAnimationFrame(step);
+}
+function zoomToEvent(e){if(e.end!=null){const p=(e.end-e.start)*.2+.1;zoomTo(e.start-p,e.end+p)}else{const w=e.sig>=4?40:e.sig>=2?8:2;zoomTo(e.start-w/2,e.start+w/2)}}
+document.getElementById('leg').innerHTML=`<h3>How the zoom works</h3><p>Every event has a significance score from 1 to 5. The wider the visible span, the higher the score it needs to appear (see the ladder at the top). Labels that would collide are hidden until you zoom in. Periods are bands below the line. Use the overview strip or the era buttons to jump.</p><ul class="cats">${CATS.map(c=>`<li><span class="dot" style="background:var(--c-${c})"></span>${cap(c)}</li>`).join('')}</ul>`;
+function panel(){
+  const e=sel;
+  if(!e){pb.innerHTML=`<p class="empty">Click an event or a period on the timeline to see what happened.</p>`;return}
+  pb.innerHTML=`<div class="pin"><div><p class="meta"><span class="dot" style="background:var(--c-${e.cat})"></span>${cap(e.cat)} · ${esc(e.when)}</p><h2>${esc(e.title)}</h2><div class="sig">${[1,2,3,4,5].map(i=>`<i class="${i<=e.sig?'on':''}"></i>`).join('')}<span>Significance ${e.sig} of 5</span></div></div><div><p>${esc(e.summary)}</p><p class="note">In the real app a live Wikipedia extract loads here (milestone M3).</p></div><div class="acts"><button id="zt">Zoom to this</button><a href="https://en.wikipedia.org/wiki/${encodeURIComponent(e.wiki)}" target="_blank" rel="noopener">Wikipedia ↗</a></div></div>`;
+  document.getElementById('zt').addEventListener('click',()=>zoomToEvent(e));
+}
+function select(e){sel=e;panel();draw()}
+// Wheel: zoom around the cursor; sideways trackpad scroll pans
+fig.addEventListener('wheel',ev=>{ev.preventDefault();cancelAnimationFrame(anim);const r=fig.getBoundingClientRect(),u=ev.deltaMode===1?16:ev.deltaMode===2?H:1,dy=ev.deltaY*u,dx=ev.deltaX*u;
+  if(Math.abs(dx)>Math.abs(dy)&&!ev.ctrlKey){x0+=dx/k;clampView()}else zoomAt(ev.clientX-r.left,Math.exp(-dy*.0015*speed));req()},{passive:false});
+// Drag to pan, two fingers to pinch-zoom, a still press is a click
+const ptr=new Map();let moved=0,pinch=null,downT=null;
+fig.addEventListener('pointerdown',ev=>{if(ev.target.closest('.zoom'))return;cancelAnimationFrame(anim);fig.setPointerCapture(ev.pointerId);ptr.set(ev.pointerId,{x:ev.clientX});moved=0;downT=ev.target;fig.classList.add('drag');
+  if(ptr.size===2){const [a,b]=[...ptr.values()],r=fig.getBoundingClientRect(),mid=(a.x+b.x)/2-r.left;pinch={d:Math.abs(a.x-b.x)||1,k,anchor:x0+mid/k}}});
+fig.addEventListener('pointermove',ev=>{const p=ptr.get(ev.pointerId);if(!p)return;const dx=ev.clientX-p.x;moved+=Math.abs(dx);p.x=ev.clientX;
+  if(ptr.size===1){x0-=dx/k;clampView();req()}
+  else if(ptr.size===2&&pinch){const [a,b]=[...ptr.values()],r=fig.getBoundingClientRect(),mid=(a.x+b.x)/2-r.left;const s=Math.min(Math.max(W/(pinch.k*(Math.abs(a.x-b.x)||1)/pinch.d),MINSPAN),MAXSPAN);k=W/s;x0=pinch.anchor-mid/k;clampView();req()}});
+const up=ev=>{if(!ptr.has(ev.pointerId))return;ptr.delete(ev.pointerId);if(ptr.size<2)pinch=null;if(!ptr.size){fig.classList.remove('drag');
+  if(moved<5&&downT&&ev.type==='pointerup'){const g=downT.closest('.ev,.band');if(g)select(E[+g.dataset.id])}}};
+fig.addEventListener('pointerup',up);fig.addEventListener('pointercancel',up);
+fig.addEventListener('dblclick',ev=>{if(ev.target.closest('.ev,.band,.zoom'))return;const r=fig.getBoundingClientRect();const a=x0+(ev.clientX-r.left)/k,s=span()/3;zoomTo(a-s/2,a+s/2)});
+const zc=f=>{const s=span(),c=x0+s/2;zoomTo(c-s/f/2,c+s/f/2)};
+document.getElementById('zin').addEventListener('click',()=>zc(2));
+document.getElementById('zout').addEventListener('click',()=>zc(.5));
+document.getElementById('close').addEventListener('click',()=>select(null));
+window.addEventListener('keydown',ev=>{if(ev.target.closest('input'))return;const s=span();
+  if(ev.key==='+'||ev.key==='=')zc(1.6);else if(ev.key==='-')zc(1/1.6);else if(ev.key==='0')zoomTo(MIN,MAX);
+  else if(ev.key==='ArrowLeft'){x0-=s*.15;clampView();req()}else if(ev.key==='ArrowRight'){x0+=s*.15;clampView();req()}else if(ev.key==='Escape')select(null);else return;ev.preventDefault()});
+document.getElementById('spd').addEventListener('input',ev=>{speed=+ev.target.value});
+document.getElementById('gh').addEventListener('change',ev=>{ghosts=ev.target.checked;draw()});
+function setStyle(st){root.dataset.style=st;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===st));fontD=getComputedStyle(root).getPropertyValue('--fd').trim()||'sans-serif';try{localStorage.setItem('tl-style2',st)}catch(_){}draw()}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setStyle(b.dataset.s)));
+const ro=new ResizeObserver(()=>{const r=fig.getBoundingClientRect();const first=!W,s=span(),c=x0+s/2;W=r.width;H=r.height;if(!W)return;if(first){k=W/MAXSPAN;x0=MIN}else{k=W/s;x0=c-s/2}clampView();draw()});
+ro.observe(fig);ro.observe(mini);
+let saved='museum';try{saved=localStorage.getItem('tl-style2')||'museum'}catch(_){}
+setStyle(['swiss','atlas','museum'].includes(saved)?saved:'museum');
+panel();
+if(document.fonts)document.fonts.ready.then(()=>{wc.clear();draw()});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+# History Timeline: Design Spec
+
+Status: **draft, iterating**. Prototype: see `prototype/index.html`
+
+## 1. Goal
+
+Give a quick overview of world history from the origin of writing (~3200 BCE) to today.
+It is not meant to explain everything: short summaries plus links to sources.
+
+Learning goals for the owner: history, building a web app, using public APIs
+(Wikipedia / Wikidata), AI-assisted development best practice.
+
+## 2. Scope decisions
+
+| Decision     | Choice                                   |
+|--------------|------------------------------------------|
+| Coverage     | World history                            |
+| Time range   | ~3200 BCE → present                      |
+| Layout       | One single timeline (no parallel lanes)  |
+| Language     | English                                  |
+| Sources      | Wikipedia (summaries), Wikidata (facts)  |
+
+## 3. Data model
+
+One event (or period) per entry in `data/events.json`:
+
+```json
+{
+  "id": "Q8698",
+  "title": "Fall of the Western Roman Empire",
+  "start": 476.67,
+  "end": null,
+  "precision": "year",
+  "significance": 5,
+  "category": "politics",
+  "summary": "One or two sentences in our own words.",
+  "sources": [{ "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/..." }],
+  "wikidata": "Q8698",
+  "wikipedia": "Fall_of_the_Western_Roman_Empire"
+}
+```
+
+| Field          | Type                | Notes                                                    |
+|----------------|---------------------|----------------------------------------------------------|
+| `id`           | string              | Unique. Use the Wikidata ID when one exists.             |
+| `title`        | string              | Short label shown on the timeline.                       |
+| `start`        | number              | Decimal year. Negative = BCE (−44 = 44 BCE).             |
+| `end`          | number \| null      | Set for periods (rendered as bands), null for points.    |
+| `precision`    | enum                | `day` / `month` / `year` / `decade` / `century`.         |
+| `significance` | 1–5                 | 5 = world-defining, 1 = detail. See §4.                  |
+| `category`     | enum                | Used for colour only (one line, no lanes).               |
+| `summary`      | string              | Short, own words. The full text is fetched live.         |
+| `sources`      | array               | At least one.                                            |
+| `wikidata`     | string \| null      | Key for API lookups.                                     |
+| `wikipedia`    | string \| null      | English article title for the summary API.               |
+
+Categories (draft): `politics`, `war`, `science`, `culture`, `religion`, `economy`, `exploration`.
+
+## 4. Level of detail (core logic)
+
+Which events are shown depends on the **visible time span** (years on screen):
+
+| Visible span  | Minimum significance |
+|---------------|----------------------|
+| > 2000 years  | 5                    |
+| 500–2000      | 4                    |
+| 100–500       | 3                    |
+| 20–100        | 2                    |
+| < 20          | 1 (everything)       |
+
+After filtering, apply a **collision rule**: if two labels would overlap on screen, keep
+the more significant one (tie-break: the longer-lasting one, then the earlier one). The
+hidden one reappears when you zoom in far enough.
+
+Both steps are pure functions: `(events, viewport) => visibleEvents`. They are fully
+unit-tested.
+
+**Known challenge:** far more data exists for modern times than for antiquity. The
+significance scores should be judged *relative to their era*, so the ancient world doesn't
+look empty. Revisit after the first dataset.
+
+## 5. Layout & interaction
+
+Validated in the clickable prototype (v2). Everything is stacked vertically, so the
+horizontal timeline always gets the full screen width:
+
+1. **Top bar:** title, zoom-level indicator (visible range + significance ladder), help.
+2. **Timeline:** fills the remaining height. Point events above the axis, periods as
+   bands below it.
+3. **Navigation strip:** era shortcuts (Ancient world, Classical, Middle Ages, Early modern,
+   Modern, 20th century, All) and an **overview strip** with all of history and the current
+   view as a draggable window.
+4. **Detail strip:** the selected event (title, date, significance, summary, Wikipedia
+   extract, sources, "Zoom to this").
+
+- **Mouse wheel:** zoom, anchored at the cursor position. Trackpad sideways scroll pans.
+- **Drag:** pan. **Pinch:** zoom on touch screens.
+- **Click an event or a band:** show it in the detail strip.
+- **Double-click empty space:** zoom in there.
+- **Keyboard:** + / − zoom, arrow keys pan, 0 shows everything, Esc clears selection.
+- Labels are pushed inward so they never leave the screen edge.
+- **Axis labels** adapt to zoom: millennia → centuries → decades → years → months.
+- Zoom limits: from the whole range down to about 1 month.
+
+## 6. APIs
+
+- **Wikipedia REST:** `https://en.wikipedia.org/api/rest_v1/page/summary/{title}` is
+  fetched on click for the side panel. Cache responses in memory.
+- **Wikidata SPARQL:** `https://query.wikidata.org/sparql` is used in an offline script
+  (`scripts/`), not in the browser, to expand the dataset. The number of Wikipedia language
+  editions (sitelinks) is a candidate for automatic significance.
+
+## 7. Data strategy
+
+1. Hand-curate ~50 events (significance 4–5) to learn the history and test the design.
+2. Then build a Wikidata script that proposes more events. The owner reviews them before
+   they are merged into `events.json`.
+
+## 8. Milestones
+
+- **M0** Repo setup: Vite + TS, Vitest, ESLint/Prettier, git, CLAUDE.md
+- **M1** Static timeline with 20 hardcoded events, wheel zoom + pan
+- **M2** Level-of-detail filter + collision rule (with tests)
+- **M3** Side panel with live Wikipedia summary
+- **M4** Periods rendered as bands
+- **M5** Curated dataset of ~50 events
+- **M6** Wikidata script for dataset expansion
+- **M7** Deploy (e.g. GitHub Pages)
+
+## 9. Decided
+
+- [x] Visual style: **Museum** (stone ground #ece6dc, ink #20282b, teal accent #1f6f78,
+      Libre Caslon Text for headings and labels, Source Sans 3 for UI text).
+- [x] Periods as bands below the axis: works well.
+- [x] Detail panel at the bottom, not the side (a side panel steals width from a
+      horizontal timeline).
+- [x] Navigation aids: overview strip + era shortcuts.
+
+## 10. Open questions
+
+- [ ] Significance thresholds in §4: tune after M2 with real data.
+- [ ] How should periods and points look when they overlap?
+- [ ] Mobile support (pinch zoom) now or later?
+- [ ] Search / jump to year?
