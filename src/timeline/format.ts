@@ -1,4 +1,4 @@
-import type { Precision } from './types';
+import type { Precision, TimelineEvent } from './types';
 
 /**
  * Format a decimal year as a human-readable label.
@@ -81,4 +81,35 @@ export function formatEventDate(value: number, precision: Precision): string {
     case 'century':
       return `c. ${yearText}`;
   }
+}
+
+/**
+ * Format a period's dates as a range.
+ *
+ * Day precision shows full dates; everything else shows years. "BCE" is written
+ * once when both ends are BCE, and on the first end only when the period crosses
+ * into the common era.
+ *
+ * @example formatPeriod(-336, -323, 'year') // "336–323 BCE"
+ * @example formatPeriod(-202, 220, 'year') // "202 BCE – 220"
+ * @example formatPeriod(1400, 1600, 'century') // "c. 1400–1600"
+ */
+export function formatPeriod(start: number, end: number, precision: Precision): string {
+  if (precision === 'day' || precision === 'month') {
+    return `${formatEventDate(start, precision)} – ${formatEventDate(end, precision)}`;
+  }
+  const from = Math.floor(start);
+  const to = Math.floor(end);
+  const prefix = precision === 'decade' || precision === 'century' ? 'c. ' : '';
+  if (from === to) return prefix + formatYear(from);
+  if (to < 0) return `${prefix}${-from}–${-to} BCE`;
+  if (from < 0) return `${prefix}${formatYear(from)} – ${formatYear(to)}`;
+  return `${prefix}${from}–${to}`;
+}
+
+/** The date text for any event: a single date for points, a range for periods. */
+export function formatWhen(event: TimelineEvent): string {
+  return event.end === null
+    ? formatEventDate(event.start, event.precision)
+    : formatPeriod(event.start, event.end, event.precision);
 }

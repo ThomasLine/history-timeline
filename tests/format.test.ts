@@ -5,8 +5,75 @@ import {
   dateToDecimalYear,
   decimalYearToDate,
   formatEventDate,
+  formatPeriod,
+  formatWhen,
   formatYear,
 } from '../src/timeline/format';
+import { makeEvent } from './helpers';
+
+describe('formatPeriod', () => {
+  it('writes a CE range with one dash', () => {
+    expect(formatPeriod(1939, 1945, 'year')).toBe('1939–1945');
+  });
+
+  it('writes BCE once when both ends are BCE', () => {
+    expect(formatPeriod(-336, -323, 'year')).toBe('336–323 BCE');
+  });
+
+  it('marks only the BCE end when a period crosses into the common era', () => {
+    expect(formatPeriod(-202, 220, 'year')).toBe('202 BCE – 220');
+  });
+
+  it('adds "c." for decade and century precision', () => {
+    expect(formatPeriod(1400, 1600, 'century')).toBe('c. 1400–1600');
+    expect(formatPeriod(-2686, -2181, 'century')).toBe('c. 2686–2181 BCE');
+  });
+
+  it('shows full dates for day precision', () => {
+    expect(formatPeriod(dateToDecimalYear(1939, 9, 1), dateToDecimalYear(1945, 9, 2), 'day')).toBe(
+      '1 September 1939 – 2 September 1945',
+    );
+  });
+
+  it('shows one year when start and end fall in the same year', () => {
+    expect(formatPeriod(1916.5, 1916.9, 'year')).toBe('1916');
+  });
+
+  it('uses the year a fractional end falls in', () => {
+    // The Roman Empire ends on 4 September 476, stored as 476.675.
+    expect(formatPeriod(-27, 476.675, 'year')).toBe('27 BCE – 476');
+  });
+});
+
+describe('formatWhen', () => {
+  it('uses a single date for points and a range for periods', () => {
+    expect(formatWhen(makeEvent({ id: 'a', start: 1066, precision: 'year' }))).toBe('1066');
+    expect(formatWhen(makeEvent({ id: 'b', start: 1206, end: 1368, precision: 'year' }))).toBe(
+      '1206–1368',
+    );
+  });
+});
+
+describe('periods in the dataset', () => {
+  // Spot checks on the real data: tricky BCE ranges and full-date wars.
+  const expected: Record<string, string> = {
+    'old-kingdom-egypt': 'c. 2686–2181 BCE',
+    'alexander-conquests': '336–323 BCE',
+    'han-dynasty': '202 BCE – 220',
+    'roman-empire': '27 BCE – 476',
+    'magellan-expedition': '20 September 1519 – 6 September 1522',
+    'world-war-i': '28 July 1914 – 11 November 1918',
+    'world-war-ii': '1 September 1939 – 2 September 1945',
+    'covid-19-pandemic': '11 March 2020 – 5 May 2023',
+  };
+
+  it('formats each checked period correctly', () => {
+    const byId = new Map(validateEvents(rawEvents).map((e) => [e.id, e]));
+    for (const [id, text] of Object.entries(expected)) {
+      expect(`${id}: ${formatWhen(byId.get(id)!)}`).toBe(`${id}: ${text}`);
+    }
+  });
+});
 
 describe('formatYear', () => {
   it('labels negative years as BCE', () => {
