@@ -5,6 +5,7 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "types": ["vite/client"],
+    "resolveJsonModule": true,
 
     // Vite does the bundling; tsc only type-checks.
     "noEmit": true,

@@ -1,0 +1,294 @@
+[
+  {
+    "id": "writing-sumer",
+    "title": "Writing is invented in Sumer",
+    "start": -3200,
+    "end": null,
+    "precision": "century",
+    "significance": 5,
+    "category": "culture",
+    "summary": "Scribes in Mesopotamia start pressing wedge-shaped signs into clay, and recorded history begins.",
+    "sources": [{ "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Cuneiform" }],
+    "wikidata": null,
+    "wikipedia": "Cuneiform"
+  },
+  {
+    "id": "great-pyramid",
+    "title": "Great Pyramid of Giza completed",
+    "start": -2560,
+    "end": null,
+    "precision": "decade",
+    "significance": 4,
+    "category": "culture",
+    "summary": "Built as Pharaoh Khufu's tomb, it was the tallest human-made structure for almost 4,000 years.",
+    "sources": [
+      { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza" }
+    ],
+    "wikidata": null,
+    "wikipedia": "Great_Pyramid_of_Giza"
+  },
+  {
+    "id": "code-of-hammurabi",
+    "title": "Code of Hammurabi",
+    "start": -1754,
+    "end": null,
+    "precision": "decade",
+    "significance": 3,
+    "category": "politics",
+    "summary": "A Babylonian king has nearly 300 laws carved in stone, one of the oldest written legal codes.",
+    "sources": [{ "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Code_of_Hammurabi" }],
+    "wikidata": null,
+    "wikipedia": "Code_of_Hammurabi"
+  },
+  {
+    "id": "athenian-democracy",
+    "title": "Athenian democracy",
+    "start": -508,
+    "end": null,
+    "precision": "year",
+    "significance": 4,
+    "category": "politics",
+    "summary": "Cleisthenes' reforms give male Athenian citizens a direct vote in the assembly.",
+    "sources": [{ "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Athenian_democracy" }],
+    "wikidata": null,
+    "wikipedia": "Athenian_democracy"
+  },
+  {
+    "id": "qin-unifies-china",
+    "title": "Qin unifies China",
+    "start": -221,
+    "end": null,
+    "precision": "year",
+    "significance": 4,
+    "category": "politics",
+    "summary": "Qin Shi Huang becomes the first emperor of a unified China.",
+    "sources": [
+      { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Qin%27s_wars_of_unification" }
+    ],
+    "wikidata": null,
+    "wikipedia": "Qin's_wars_of_unification"
+  },
+  {
+    "id": "assassination-of-caesar",
+    "title": "Assassination of Julius Caesar",
+    "start": -43.8,
+    "end": null,
+    "precision": "day",
+    "significance": 4,
+    "category": "politics",
+    "summary": "Senators stab Caesar in Rome, setting off the civil wars that end the Roman Republic.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Assassination_of_Julius_Caesar"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Assassination_of_Julius_Caesar"
+  },
+  {
+    "id": "crucifixion-of-jesus",
+    "title": "Crucifixion of Jesus",
+    "start": 30,
+    "end": null,
+    "precision": "decade",
+    "significance": 4,
+    "category": "religion",
+    "summary": "The execution of Jesus in Jerusalem, the central event of Christianity.",
+    "sources": [
+      { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Crucifixion_of_Jesus" }
+    ],
+    "wikidata": null,
+    "wikipedia": "Crucifixion_of_Jesus"
+  },
+  {
+    "id": "fall-of-western-rome",
+    "title": "Fall of the Western Roman Empire",
+    "start": 476.67,
+    "end": null,
+    "precision": "day",
+    "significance": 5,
+    "category": "politics",
+    "summary": "The last western emperor is deposed; the date often marks the start of the Middle Ages.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Fall_of_the_Western_Roman_Empire"
+  },
+  {
+    "id": "hijra",
+    "title": "The Hijra",
+    "start": 622,
+    "end": null,
+    "precision": "year",
+    "significance": 4,
+    "category": "religion",
+    "summary": "Muhammad moves from Mecca to Medina: year one of the Islamic calendar.",
+    "sources": [{ "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Hijrah" }],
+    "wikidata": null,
+    "wikipedia": "Hijrah"
+  },
+  {
+    "id": "charlemagne-crowned",
+    "title": "Charlemagne crowned emperor",
+    "start": 800.98,
+    "end": null,
+    "precision": "day",
+    "significance": 3,
+    "category": "politics",
+    "summary": "The pope crowns the Frankish king emperor in Rome, reviving the idea of a western empire.",
+    "sources": [{ "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Charlemagne" }],
+    "wikidata": null,
+    "wikipedia": "Charlemagne"
+  },
+  {
+    "id": "magna-carta",
+    "title": "Magna Carta",
+    "start": 1215.45,
+    "end": null,
+    "precision": "day",
+    "significance": 3,
+    "category": "politics",
+    "summary": "English barons force King John to accept that the king too is bound by law.",
+    "sources": [{ "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Magna_Carta" }],
+    "wikidata": null,
+    "wikipedia": "Magna_Carta"
+  },
+  {
+    "id": "gutenberg-press",
+    "title": "Gutenberg's printing press",
+    "start": 1440,
+    "end": null,
+    "precision": "decade",
+    "significance": 5,
+    "category": "science",
+    "summary": "Movable-type printing makes books cheap and spreads ideas faster than ever before.",
+    "sources": [{ "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Printing_press" }],
+    "wikidata": null,
+    "wikipedia": "Printing_press"
+  },
+  {
+    "id": "fall-of-constantinople",
+    "title": "Fall of Constantinople",
+    "start": 1453.41,
+    "end": null,
+    "precision": "day",
+    "significance": 4,
+    "category": "war",
+    "summary": "The Ottomans take the city, ending the Byzantine Empire after more than a thousand years.",
+    "sources": [
+      { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Fall_of_Constantinople" }
+    ],
+    "wikidata": null,
+    "wikipedia": "Fall_of_Constantinople"
+  },
+  {
+    "id": "columbus-americas",
+    "title": "Columbus reaches the Americas",
+    "start": 1492.78,
+    "end": null,
+    "precision": "day",
+    "significance": 5,
+    "category": "exploration",
+    "summary": "The first lasting contact between Europe and the Americas, with huge consequences for both.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Voyages_of_Christopher_Columbus"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "Voyages_of_Christopher_Columbus"
+  },
+  {
+    "id": "reformation",
+    "title": "The Reformation begins",
+    "start": 1517.83,
+    "end": null,
+    "precision": "day",
+    "significance": 4,
+    "category": "religion",
+    "summary": "Martin Luther's 95 theses challenge the Church and split Western Christianity.",
+    "sources": [{ "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Ninety-five_Theses" }],
+    "wikidata": null,
+    "wikipedia": "Ninety-five_Theses"
+  },
+  {
+    "id": "us-independence",
+    "title": "US Declaration of Independence",
+    "start": 1776.51,
+    "end": null,
+    "precision": "day",
+    "significance": 4,
+    "category": "politics",
+    "summary": "Thirteen American colonies declare themselves independent of Britain.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/United_States_Declaration_of_Independence"
+      }
+    ],
+    "wikidata": null,
+    "wikipedia": "United_States_Declaration_of_Independence"
+  },
+  {
+    "id": "origin-of-species",
+    "title": "Darwin's On the Origin of Species",
+    "start": 1859.9,
+    "end": null,
+    "precision": "day",
+    "significance": 3,
+    "category": "science",
+    "summary": "Darwin explains evolution by natural selection.",
+    "sources": [
+      { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/On_the_Origin_of_Species" }
+    ],
+    "wikidata": null,
+    "wikipedia": "On_the_Origin_of_Species"
+  },
+  {
+    "id": "russian-revolution",
+    "title": "Russian Revolution",
+    "start": 1917.85,
+    "end": null,
+    "precision": "day",
+    "significance": 4,
+    "category": "politics",
+    "summary": "The Bolsheviks seize power in Russia, leading to the Soviet Union.",
+    "sources": [{ "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/October_Revolution" }],
+    "wikidata": null,
+    "wikipedia": "October_Revolution"
+  },
+  {
+    "id": "moon-landing",
+    "title": "Moon landing",
+    "start": 1969.55,
+    "end": null,
+    "precision": "day",
+    "significance": 4,
+    "category": "science",
+    "summary": "Apollo 11 lands; Neil Armstrong and Buzz Aldrin walk on the Moon.",
+    "sources": [{ "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Apollo_11" }],
+    "wikidata": null,
+    "wikipedia": "Apollo_11"
+  },
+  {
+    "id": "fall-of-berlin-wall",
+    "title": "Fall of the Berlin Wall",
+    "start": 1989.86,
+    "end": null,
+    "precision": "day",
+    "significance": 4,
+    "category": "politics",
+    "summary": "The border opens in Berlin, and communist rule in Eastern Europe collapses.",
+    "sources": [
+      { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall" }
+    ],
+    "wikidata": null,
+    "wikipedia": "Fall_of_the_Berlin_Wall"
+  }
+]
