@@ -52,6 +52,35 @@ export function centredRange(centre: number, span: number): TimeRange {
   return { start, end: start + width };
 }
 
+/** How far one key press moves: zoom by a factor 2, pan a fifth of the view. */
+const KEY_ZOOM = 2;
+const KEY_PAN = 0.2;
+
+/**
+ * The view after a keyboard shortcut (DESIGN.md §5), or null if the key isn't one.
+ * + / − zoom around the centre, ← / → pan, 0 shows all of history.
+ * `=` counts as + because on many keyboards + needs Shift.
+ */
+export function rangeForKey(key: string, range: TimeRange): TimeRange | null {
+  const span = range.end - range.start;
+  const centre = (range.start + range.end) / 2;
+  switch (key) {
+    case '+':
+    case '=':
+      return centredRange(centre, Math.max(span / KEY_ZOOM, MIN_SPAN));
+    case '-':
+      return centredRange(centre, span * KEY_ZOOM);
+    case 'ArrowLeft':
+      return centredRange(centre - span * KEY_PAN, span);
+    case 'ArrowRight':
+      return centredRange(centre + span * KEY_PAN, span);
+    case '0':
+      return { start: TIME_MIN, end: TIME_MAX };
+    default:
+      return null;
+  }
+}
+
 /** Slow start, fast middle, slow end: t in 0..1 → 0..1. */
 export function easeInOut(t: number): number {
   return t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;

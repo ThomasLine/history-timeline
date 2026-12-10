@@ -4,14 +4,51 @@ import { zoomIdentity } from 'd3-zoom';
 import rawEvents from '../data/events.json';
 import { filterByDetail } from '../src/timeline/detail.ts';
 import { validateEvents } from '../src/timeline/events.ts';
-import { TIME_MAX, TIME_MIN } from '../src/timeline/scale.ts';
+import { MIN_SPAN, TIME_MAX, TIME_MIN } from '../src/timeline/scale.ts';
 import {
   easeInOut,
   interpolateRange,
+  rangeForKey,
   transformForRange,
   zoomRangeFor,
 } from '../src/timeline/zoom.ts';
 import { makeEvent } from './helpers.ts';
+
+describe('rangeForKey', () => {
+  const view = { start: 1000, end: 1400 };
+
+  it('zooms in and out by a factor 2 around the centre', () => {
+    expect(rangeForKey('+', view)).toEqual({ start: 1100, end: 1300 });
+    expect(rangeForKey('=', view)).toEqual({ start: 1100, end: 1300 });
+    expect(rangeForKey('-', view)).toEqual({ start: 800, end: 1600 });
+  });
+
+  it('pans a fifth of the view', () => {
+    expect(rangeForKey('ArrowLeft', view)).toEqual({ start: 920, end: 1320 });
+    expect(rangeForKey('ArrowRight', view)).toEqual({ start: 1080, end: 1480 });
+  });
+
+  it('shows everything on 0', () => {
+    expect(rangeForKey('0', view)).toEqual({ start: TIME_MIN, end: TIME_MAX });
+  });
+
+  it('respects the limits: no narrower than MIN_SPAN, no further than the ends', () => {
+    expect(rangeForKey('+', { start: 1000, end: 1003 })).toEqual({
+      start: 1001.5 - MIN_SPAN / 2,
+      end: 1001.5 + MIN_SPAN / 2,
+    });
+    expect(rangeForKey('ArrowRight', { start: 1930, end: TIME_MAX })?.end).toBe(TIME_MAX);
+    expect(rangeForKey('-', { start: TIME_MIN, end: TIME_MAX })).toEqual({
+      start: TIME_MIN,
+      end: TIME_MAX,
+    });
+  });
+
+  it('ignores other keys', () => {
+    expect(rangeForKey('a', view)).toBeNull();
+    expect(rangeForKey('Enter', view)).toBeNull();
+  });
+});
 
 describe('easeInOut', () => {
   it('starts at 0, ends at 1 and passes the middle at 0.5', () => {

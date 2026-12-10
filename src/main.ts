@@ -15,6 +15,7 @@ import {
   centredRange,
   easeInOut,
   interpolateRange,
+  rangeForKey,
   transformForRange,
   zoomRangeFor,
 } from './timeline/zoom.ts';
@@ -190,9 +191,30 @@ function resize(): void {
 
 svg.call(zoomBehavior);
 
-// Esc clears the selection and closes the panel.
+// Keyboard (DESIGN.md §5): Esc clears the selection; + − ← → 0 zoom and pan.
 window.addEventListener('keydown', (ev) => {
-  if (ev.key === 'Escape') selectEvent(null);
+  if (ev.key === 'Escape') {
+    selectEvent(null);
+    return;
+  }
+  // Leave Ctrl/Cmd/Alt combinations to the browser (Ctrl + − is page zoom), and
+  // don't steal keys from anything you can type in.
+  if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  const target = ev.target;
+  if (target instanceof Element && target.closest('input, textarea, select, [contenteditable]')) {
+    return;
+  }
+
+  const next = rangeForKey(ev.key, currentRange());
+  if (!next) return;
+  ev.preventDefault(); // arrow keys would otherwise scroll the panel or the button row
+  // Arrow keys repeat while held down, so they move at once; zoom keys glide.
+  if (ev.key.startsWith('Arrow')) {
+    stopAnimation();
+    showRange(next);
+  } else {
+    animateTo(next);
+  }
 });
 
 // Redraw whenever the figure changes size (window resize, phone rotation).
