@@ -1,4 +1,4 @@
-import type { Precision, TimelineEvent } from './types';
+import type { Precision, TimelineEvent } from './types.ts';
 
 /**
  * Format a decimal year as a human-readable label.

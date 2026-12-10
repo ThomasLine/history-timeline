@@ -1,11 +1,11 @@
 import type { ScaleLinear } from 'd3-scale';
 import type { Selection } from 'd3-selection';
-import type { PlacedBand } from './bands';
-import type { PlacedLabel } from './layout';
-import { formatWhen } from './format';
-import { BAND_FONT, BAND_FONT_FAMILY, LABEL_FONT_FAMILY, LABEL_FONTS } from './measure';
-import { axisTicks } from './scale';
-import type { TimelineEvent } from './types';
+import type { PlacedBand } from './bands.ts';
+import type { PlacedLabel } from './layout.ts';
+import { formatWhen } from './format.ts';
+import { BAND_FONT, BAND_FONT_FAMILY, LABEL_FONT_FAMILY, LABEL_FONTS } from './measure.ts';
+import { axisTicks } from './scale.ts';
+import type { TimelineEvent } from './types.ts';
 
 export interface TimelineView {
   svg: Selection<SVGSVGElement, unknown, null, undefined>;

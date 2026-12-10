@@ -9,6 +9,9 @@
 
     // Vite does the bundling; tsc only type-checks.
     "noEmit": true,
+    // Imports end in ".ts" so Node can run the scripts in scripts/ directly (decision 0007).
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
     "skipLibCheck": true,
@@ -20,5 +23,5 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedIndexedAccess": true
   },
-  "include": ["src", "tests"]
+  "include": ["src", "tests", "scripts"]
 }

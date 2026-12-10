@@ -1,4 +1,4 @@
-import type { Significance, TimelineEvent } from './types';
+import type { Significance, TimelineEvent } from './types.ts';
 
 /** The visible part of the timeline, in decimal years. */
 export interface TimeRange {

@@ -1,6 +1,6 @@
-import type { TimeRange } from './detail';
-import { MIN_SPAN, TIME_MAX, TIME_MIN } from './scale';
-import type { Significance, TimelineEvent } from './types';
+import type { TimeRange } from './detail.ts';
+import { MIN_SPAN, TIME_MAX, TIME_MIN } from './scale.ts';
+import type { Significance, TimelineEvent } from './types.ts';
 
 /**
  * How many years to show around a point event for "Zoom to this". Each span is

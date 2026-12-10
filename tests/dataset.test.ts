@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import rawEvents from '../data/events.json';
-import { filterByDetail } from '../src/timeline/detail';
-import { validateEvents } from '../src/timeline/events';
+import { filterByDetail } from '../src/timeline/detail.ts';
+import { validateEvents } from '../src/timeline/events.ts';
 
 // Density rules for the dataset (docs/significance.md). These test the *data*, not the
 // code: they fail when an era looks empty, and tell you where to add or re-score events.

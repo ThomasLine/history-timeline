@@ -1,4 +1,4 @@
-import { CATEGORIES, PRECISIONS, type TimelineEvent } from './types';
+import { CATEGORIES, PRECISIONS, type TimelineEvent } from './types.ts';
 
 /** Longer titles make timeline labels so wide they crowd out their neighbours. */
 export const MAX_TITLE_LENGTH = 40;

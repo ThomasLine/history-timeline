@@ -1,4 +1,4 @@
-import type { TimelineEvent } from '../src/timeline/types';
+import type { TimelineEvent } from '../src/timeline/types.ts';
 
 /** Build a test event with sensible defaults; override only what the test cares about. */
 export function makeEvent(overrides: Partial<TimelineEvent> & { id: string }): TimelineEvent {

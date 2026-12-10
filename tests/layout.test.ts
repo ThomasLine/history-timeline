@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { comparePriority, layoutLabels, type LabelLayoutOptions } from '../src/timeline/layout';
-import type { TimelineEvent } from '../src/timeline/types';
-import { makeEvent } from './helpers';
+import { comparePriority, layoutLabels, type LabelLayoutOptions } from '../src/timeline/layout.ts';
+import type { TimelineEvent } from '../src/timeline/types.ts';
+import { makeEvent } from './helpers.ts';
 
 // Fake measurement: 10 px per character. Real text is measured with canvas in the browser.
 const measure = (e: TimelineEvent) => e.title.length * 10;

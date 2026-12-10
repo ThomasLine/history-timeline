@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import rawEvents from '../data/events.json';
-import { validateEvents } from '../src/timeline/events';
+import { validateEvents } from '../src/timeline/events.ts';
 import {
   dateToDecimalYear,
   decimalYearToDate,
@@ -8,8 +8,8 @@ import {
   formatPeriod,
   formatWhen,
   formatYear,
-} from '../src/timeline/format';
-import { makeEvent } from './helpers';
+} from '../src/timeline/format.ts';
+import { makeEvent } from './helpers.ts';
 
 describe('formatPeriod', () => {
   it('writes a CE range with one dash', () => {

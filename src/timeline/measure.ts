@@ -1,5 +1,5 @@
-import type { MeasureLabel } from './layout';
-import type { Significance } from './types';
+import type { MeasureLabel } from './layout.ts';
+import type { Significance } from './types.ts';
 
 export interface LabelFont {
   size: number;

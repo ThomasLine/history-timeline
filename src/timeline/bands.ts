@@ -1,5 +1,5 @@
-import { comparePriority, type MeasureLabel } from './layout';
-import type { TimelineEvent } from './types';
+import { comparePriority, type MeasureLabel } from './layout.ts';
+import type { TimelineEvent } from './types.ts';
 
 export interface BandLayoutOptions {
   /** Screen width in pixels. */

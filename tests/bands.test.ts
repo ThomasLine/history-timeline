@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { layoutBands, type BandLayoutOptions } from '../src/timeline/bands';
-import type { Significance, TimelineEvent } from '../src/timeline/types';
-import { makeEvent } from './helpers';
+import { layoutBands, type BandLayoutOptions } from '../src/timeline/bands.ts';
+import type { Significance, TimelineEvent } from '../src/timeline/types.ts';
+import { makeEvent } from './helpers.ts';
 
 // Fake measurement: 10 px per character. Fake scale: 1 year = 1 pixel.
 const measure = (e: TimelineEvent) => e.title.length * 10;

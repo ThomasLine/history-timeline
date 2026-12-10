@@ -1,4 +1,4 @@
-import { formatYear } from './format';
+import { formatYear } from './format.ts';
 
 /** The full time range the timeline can show, in decimal years. */
 export const TIME_MIN = -3400;

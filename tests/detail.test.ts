@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { filterByDetail, minSignificance, overlapsRange } from '../src/timeline/detail';
-import { makeEvent } from './helpers';
+import { filterByDetail, minSignificance, overlapsRange } from '../src/timeline/detail.ts';
+import { makeEvent } from './helpers.ts';
 
 describe('minSignificance', () => {
   it.each([

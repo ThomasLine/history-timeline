@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { axisTicks, MAX_ZOOM, MIN_SPAN, TIME_MAX, TIME_MIN } from '../src/timeline/scale';
+import { axisTicks, MAX_ZOOM, MIN_SPAN, TIME_MAX, TIME_MIN } from '../src/timeline/scale.ts';
 
 const years = (start: number, end: number, width: number) =>
   axisTicks(start, end, width).map((t) => t.year);

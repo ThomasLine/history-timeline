@@ -1,6 +1,6 @@
-import type { WikipediaSummary } from '../api/wikipedia';
-import { formatWhen } from '../timeline/format';
-import type { TimelineEvent } from '../timeline/types';
+import type { WikipediaSummary } from '../api/wikipedia.ts';
+import { formatWhen } from '../timeline/format.ts';
+import type { TimelineEvent } from '../timeline/types.ts';
 
 export interface DetailPanelOptions {
   getSummary: (title: string) => Promise<WikipediaSummary>;

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createWikipediaClient, summaryUrl } from '../src/api/wikipedia';
+import { createWikipediaClient, summaryUrl } from '../src/api/wikipedia.ts';
 
 /** A fake `fetch` that answers every request with the given status and JSON body. */
 function fakeFetch(status: number, body: unknown) {

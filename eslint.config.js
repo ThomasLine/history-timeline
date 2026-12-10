@@ -15,4 +15,11 @@ export default tseslint.config(
       globals: { ...globals.browser },
     },
   },
+  {
+    // The data scripts run in Node, not the browser.
+    files: ['scripts/**'],
+    languageOptions: {
+      globals: { ...globals.node },
+    },
+  },
 );

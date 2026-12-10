@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import rawEvents from '../data/events.json';
-import { validateEvents } from '../src/timeline/events';
+import { validateEvents } from '../src/timeline/events.ts';
 
 const valid = {
   id: 'test',

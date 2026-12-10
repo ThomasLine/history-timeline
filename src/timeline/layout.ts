@@ -1,4 +1,4 @@
-import type { TimelineEvent } from './types';
+import type { TimelineEvent } from './types.ts';
 
 /** Measures a label's text width in pixels. Injected so this module stays pure and testable. */
 export type MeasureLabel = (event: TimelineEvent) => number;

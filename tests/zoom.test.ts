@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { scaleLinear } from 'd3-scale';
 import { zoomIdentity } from 'd3-zoom';
 import rawEvents from '../data/events.json';
-import { filterByDetail } from '../src/timeline/detail';
-import { validateEvents } from '../src/timeline/events';
-import { TIME_MAX, TIME_MIN } from '../src/timeline/scale';
-import { transformForRange, zoomRangeFor } from '../src/timeline/zoom';
-import { makeEvent } from './helpers';
+import { filterByDetail } from '../src/timeline/detail.ts';
+import { validateEvents } from '../src/timeline/events.ts';
+import { TIME_MAX, TIME_MIN } from '../src/timeline/scale.ts';
+import { transformForRange, zoomRangeFor } from '../src/timeline/zoom.ts';
+import { makeEvent } from './helpers.ts';
 
 describe('zoomRangeFor', () => {
   it('centres the range on a point event', () => {
