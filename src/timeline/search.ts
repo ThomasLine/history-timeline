@@ -64,6 +64,26 @@ function rankOf(event: TimelineEvent, query: string): Rank | null {
   return null;
 }
 
+/** One line in the search results: a year to go to, or an event. */
+export type SearchResult = { kind: 'year'; year: number } | { kind: 'event'; event: TimelineEvent };
+
+/**
+ * Everything the search box shows for `query`: a year first if the text is one
+ * ("1066" → go to 1066), then matching events, at most `limit` in all.
+ */
+export function searchAll(
+  events: readonly TimelineEvent[],
+  query: string,
+  limit = 8,
+): SearchResult[] {
+  const year = parseYear(query);
+  const results: SearchResult[] = year === null ? [] : [{ kind: 'year', year }];
+  for (const event of searchEvents(events, query, limit - results.length)) {
+    results.push({ kind: 'event', event });
+  }
+  return results;
+}
+
 /**
  * Find events matching `query`, best matches first, at most `limit`.
  *

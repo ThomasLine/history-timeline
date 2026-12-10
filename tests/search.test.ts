@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import rawEvents from '../data/events.json';
 import { validateEvents } from '../src/timeline/events.ts';
-import { normalizeText, parseYear, searchEvents } from '../src/timeline/search.ts';
+import { normalizeText, parseYear, searchAll, searchEvents } from '../src/timeline/search.ts';
 import { makeEvent } from './helpers.ts';
 
 const ids = (events: { id: string }[]) => events.map((e) => e.id);
@@ -35,6 +35,28 @@ describe('parseYear', () => {
     ['10660', 'five digits'],
   ])('rejects %j (%s)', (text) => {
     expect(parseYear(text)).toBeNull();
+  });
+});
+
+describe('searchAll', () => {
+  const events = [
+    makeEvent({ id: 'hastings', title: 'Norman conquest', summary: 'Battle of 1066.' }),
+    makeEvent({ id: 'magna', title: 'Magna Carta' }),
+  ];
+
+  it('puts the year first, then events that mention it', () => {
+    expect(searchAll(events, '1066')).toEqual([
+      { kind: 'year', year: 1066 },
+      { kind: 'event', event: events[0] },
+    ]);
+  });
+
+  it('has no year line for text that is not a year', () => {
+    expect(searchAll(events, 'magna')).toEqual([{ kind: 'event', event: events[1] }]);
+  });
+
+  it('counts the year line in the limit', () => {
+    expect(searchAll(events, '1066', 1)).toEqual([{ kind: 'year', year: 1066 }]);
   });
 });
 
