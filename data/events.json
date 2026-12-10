@@ -164,7 +164,7 @@
   {
     "id": "assassination-of-caesar",
     "title": "Assassination of Julius Caesar",
-    "start": -43.8,
+    "start": -43.799,
     "end": null,
     "precision": "day",
     "significance": 4,
@@ -218,7 +218,7 @@
   {
     "id": "fall-of-western-rome",
     "title": "Fall of the Western Roman Empire",
-    "start": 476.67,
+    "start": 476.675,
     "end": null,
     "precision": "day",
     "significance": 5,
@@ -254,7 +254,7 @@
   {
     "id": "charlemagne-crowned",
     "title": "Charlemagne crowned emperor",
-    "start": 800.98,
+    "start": 800.982,
     "end": null,
     "precision": "day",
     "significance": 3,
@@ -290,7 +290,7 @@
   {
     "id": "magna-carta",
     "title": "Magna Carta",
-    "start": 1215.45,
+    "start": 1215.453,
     "end": null,
     "precision": "day",
     "significance": 3,
@@ -326,7 +326,7 @@
   {
     "id": "fall-of-constantinople",
     "title": "Fall of Constantinople",
-    "start": 1453.41,
+    "start": 1453.407,
     "end": null,
     "precision": "day",
     "significance": 4,
@@ -344,7 +344,7 @@
   {
     "id": "columbus-americas",
     "title": "Columbus reaches the Americas",
-    "start": 1492.78,
+    "start": 1492.779,
     "end": null,
     "precision": "day",
     "significance": 5,
@@ -362,7 +362,7 @@
   {
     "id": "vasco-da-gama-india",
     "title": "Vasco da Gama reaches India",
-    "start": 1498.38,
+    "start": 1498.382,
     "end": null,
     "precision": "day",
     "significance": 2,
@@ -380,7 +380,7 @@
   {
     "id": "reformation",
     "title": "The Reformation begins",
-    "start": 1517.83,
+    "start": 1517.832,
     "end": null,
     "precision": "day",
     "significance": 4,
@@ -398,7 +398,7 @@
   {
     "id": "us-independence",
     "title": "US Declaration of Independence",
-    "start": 1776.51,
+    "start": 1776.505,
     "end": null,
     "precision": "day",
     "significance": 4,
@@ -416,7 +416,7 @@
   {
     "id": "norway-constitution",
     "title": "Norway's constitution",
-    "start": 1814.37,
+    "start": 1814.374,
     "end": null,
     "precision": "day",
     "significance": 1,
@@ -434,7 +434,7 @@
   {
     "id": "origin-of-species",
     "title": "Darwin's On the Origin of Species",
-    "start": 1859.9,
+    "start": 1859.897,
     "end": null,
     "precision": "day",
     "significance": 3,
@@ -452,7 +452,7 @@
   {
     "id": "norway-union-dissolved",
     "title": "Norway leaves the union with Sweden",
-    "start": 1905.43,
+    "start": 1905.432,
     "end": null,
     "precision": "day",
     "significance": 1,
@@ -470,7 +470,7 @@
   {
     "id": "franz-ferdinand",
     "title": "Franz Ferdinand assassinated",
-    "start": 1914.49,
+    "start": 1914.489,
     "end": null,
     "precision": "day",
     "significance": 2,
@@ -488,7 +488,7 @@
   {
     "id": "russian-revolution",
     "title": "Russian Revolution",
-    "start": 1917.85,
+    "start": 1917.851,
     "end": null,
     "precision": "day",
     "significance": 4,
@@ -506,7 +506,7 @@
   {
     "id": "sputnik",
     "title": "Sputnik",
-    "start": 1957.76,
+    "start": 1957.758,
     "end": null,
     "precision": "day",
     "significance": 2,
@@ -524,7 +524,7 @@
   {
     "id": "moon-landing",
     "title": "Moon landing",
-    "start": 1969.55,
+    "start": 1969.549,
     "end": null,
     "precision": "day",
     "significance": 4,
@@ -542,7 +542,7 @@
   {
     "id": "fall-of-berlin-wall",
     "title": "Fall of the Berlin Wall",
-    "start": 1989.86,
+    "start": 1989.856,
     "end": null,
     "precision": "day",
     "significance": 4,
