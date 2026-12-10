@@ -238,11 +238,11 @@ h1 {
   box-shadow: 0 6px 18px rgb(32 40 43 / 0.18);
 }
 
+/* Title on the first line, date below: full dates are too long to share a line. */
 .search-result {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 8px 12px;
+  display: grid;
+  padding: 6px 12px;
+  line-height: 1.3;
   cursor: pointer;
 }
 
@@ -257,7 +257,6 @@ h1 {
 }
 
 .search-when {
-  flex: none;
   color: var(--mute);
   font-size: 14px;
   font-variant-numeric: tabular-nums;

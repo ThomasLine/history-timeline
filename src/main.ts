@@ -23,6 +23,8 @@ import { createWikipediaClient } from './api/wikipedia.ts';
 import { createDetailPanel } from './ui/panel.ts';
 import { createEraButtons } from './ui/eras.ts';
 import { createOverview } from './ui/overview.ts';
+import { createSearch } from './ui/search.ts';
+import { searchAll } from './timeline/search.ts';
 import { ERAS } from './timeline/eras.ts';
 import './style.css';
 
@@ -70,6 +72,21 @@ const overview = createOverview(
     showRange(centredRange(year, end - start));
   },
 );
+
+/** "Go to 1066" shows this many years around the year: wide enough for context. */
+const YEAR_SPAN = 100;
+
+const search = createSearch(document.querySelector<HTMLElement>('#search')!, {
+  search: (query) => searchAll(events, query),
+  onChoose: (result) => {
+    if (result.kind === 'year') {
+      animateTo(centredRange(result.year, YEAR_SPAN));
+    } else {
+      selectEvent(result.event);
+      zoomToEvent(result.event);
+    }
+  },
+});
 
 function selectEvent(event: TimelineEvent | null): void {
   if (event === selected) return;
@@ -202,6 +219,12 @@ window.addEventListener('keydown', (ev) => {
   if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
   const target = ev.target;
   if (target instanceof Element && target.closest('input, textarea, select, [contenteditable]')) {
+    return;
+  }
+  // "/" jumps to the search box, as on many sites.
+  if (ev.key === '/') {
+    ev.preventDefault();
+    search.focus();
     return;
   }
 
