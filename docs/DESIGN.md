@@ -136,10 +136,14 @@ horizontal timeline always gets the full screen width:
 - [x] Detail panel at the bottom, not the side (a side panel steals width from a
       horizontal timeline).
 - [x] Navigation aids: overview strip + era shortcuts.
+- [x] Periods and points never share space: points stack in rows above the axis, periods
+      in rows below it. Each side has its own collision rule (see decisions 0003 and 0005).
+- [x] Category `disaster` added (M4) for pandemics and collapses.
+- [x] Pinch zoom works on touch screens (d3-zoom, since M1); the layout adapts to phone
+      width. Not yet tested on a real device.
 
 ## 10. Open questions
 
 - [ ] Significance thresholds in §4: tune after M2 with real data.
-- [ ] How should periods and points look when they overlap?
-- [ ] Mobile support (pinch zoom) now or later?
+- [ ] Overview strip and era shortcuts (§5): not yet assigned to a milestone.
 - [ ] Search / jump to year?
