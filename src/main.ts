@@ -26,6 +26,7 @@ import { createOverview } from './ui/overview.ts';
 import { createSearch } from './ui/search.ts';
 import { searchAll } from './timeline/search.ts';
 import { ERAS } from './timeline/eras.ts';
+import { formatHash, parseHash } from './timeline/url.ts';
 import './style.css';
 
 const events = validateEvents(rawEvents);
@@ -50,16 +51,22 @@ let width = 0;
 let height = 0;
 let selected: TimelineEvent | null = null;
 
+const eventsById = new Map(events.map((e) => [e.id, e]));
+
 const wikipedia = createWikipediaClient();
 const panel = createDetailPanel(document.querySelector<HTMLElement>('#panel')!, {
   getSummary: (title) => wikipedia.getSummary(title),
-  onZoomTo: zoomToEvent,
+  onZoomTo: (event) => {
+    markJump();
+    zoomToEvent(event);
+  },
   onClose: () => selectEvent(null),
 });
 
-const eraButtons = createEraButtons(document.querySelector<HTMLElement>('#eras')!, ERAS, (era) =>
-  animateTo(era),
-);
+const eraButtons = createEraButtons(document.querySelector<HTMLElement>('#eras')!, ERAS, (era) => {
+  markJump();
+  animateTo(era);
+});
 
 // Clicking or dragging the overview keeps the zoom level and moves the view there.
 // No animation: while dragging, the view should follow the pointer directly.
@@ -79,6 +86,7 @@ const YEAR_SPAN = 100;
 const search = createSearch(document.querySelector<HTMLElement>('#search')!, {
   search: (query) => searchAll(events, query),
   onChoose: (result) => {
+    markJump();
     if (result.kind === 'year') {
       animateTo(centredRange(result.year, YEAR_SPAN));
     } else {
@@ -92,8 +100,78 @@ function selectEvent(event: TimelineEvent | null): void {
   if (event === selected) return;
   selected = event;
   panel.show(event);
+  // The tab title names the event, which makes bookmarks and history readable.
+  document.title = event ? `${event.title} · History timeline` : 'History timeline';
   draw();
+  scheduleUrlUpdate();
 }
+
+/** A click on an event or band: a deliberate jump, so Back returns to before it. */
+function selectFromTimeline(event: TimelineEvent): void {
+  if (event !== selected) markJump();
+  selectEvent(event);
+}
+
+// --- The URL describes the view (src/timeline/url.ts, decision 0010) ---------------
+
+/** Wait this long after the last zoom or pan before updating the URL. */
+const URL_DELAY_MS = 300;
+let urlTimer = 0;
+/** Set by deliberate jumps (era, search, "Zoom to this", selecting an event). */
+let pushNext = false;
+/** The hash we last wrote or applied, so we don't react to our own changes. */
+let lastHash = location.hash;
+
+function markJump(): void {
+  pushNext = true;
+}
+
+function scheduleUrlUpdate(): void {
+  clearTimeout(urlTimer);
+  urlTimer = window.setTimeout(writeUrl, URL_DELAY_MS);
+}
+
+/**
+ * Put the current view in the URL. Zooming and panning *replace* the current history
+ * entry; otherwise every wheel tick would add one, and Back would take forever.
+ * Deliberate jumps *push* a new entry, so Back returns to where you were before.
+ */
+function writeUrl(): void {
+  if (width === 0) return;
+  const range = currentRange();
+  const showsAll = range.start <= TIME_MIN + 1 && range.end >= TIME_MAX - 1;
+  // The start page (all of history, nothing selected) keeps a clean URL without "#".
+  const hash = showsAll && !selected ? '' : formatHash({ range, eventId: selected?.id ?? null });
+  const push = pushNext;
+  pushNext = false;
+  if (hash === location.hash) return;
+  const url = hash === '' ? location.pathname + location.search : hash;
+  if (push) history.pushState(null, '', url);
+  else history.replaceState(null, '', url);
+  lastHash = location.hash;
+}
+
+/** The view a URL hash asks for. An empty or unusable hash means all of history. */
+function stateFromHash(): { range: TimeRange; event: TimelineEvent | null } {
+  const state = parseHash(location.hash, (id) => eventsById.has(id));
+  const event = state.eventId ? (eventsById.get(state.eventId) ?? null) : null;
+  const range = state.range ?? (event ? zoomRangeFor(event) : { start: TIME_MIN, end: TIME_MAX });
+  return { range, event };
+}
+
+// Back / Forward, or a link pasted into the address bar while the page is open.
+// Browsers fire `popstate`, `hashchange` or both, so both call this, and lastHash
+// stops the second call from doing the same work again.
+function onUrlChange(): void {
+  if (location.hash === lastHash) return;
+  lastHash = location.hash;
+  const { range, event } = stateFromHash();
+  selectEvent(event);
+  pushNext = false;
+  animateTo(range);
+}
+window.addEventListener('popstate', onUrlChange);
+window.addEventListener('hashchange', onUrlChange);
 
 function zoomToEvent(event: TimelineEvent): void {
   animateTo(zoomRangeFor(event));
@@ -154,6 +232,7 @@ const zoomBehavior = zoom<SVGSVGElement, unknown>()
   .on('zoom', (event: { transform: ZoomTransform }) => {
     transform = event.transform;
     draw();
+    scheduleUrlUpdate();
   });
 
 function draw(): void {
@@ -176,14 +255,17 @@ function draw(): void {
     rows: geo.bandRows,
   });
   renderTimeline(
-    { svg, x, width, height, selectedId: selected?.id ?? null, onSelect: selectEvent },
+    { svg, x, width, height, selectedId: selected?.id ?? null, onSelect: selectFromTimeline },
     geo,
     labels,
     bands,
   );
 
   const span = end - start;
-  rangeLabel.textContent = `${formatYear(start)} – ${formatYear(end)} · ${Math.round(span).toLocaleString('en')} years`;
+  // formatYear rounds down (1492.78 is "1492"), so a tiny zoom rounding error turns
+  // -500 into -500.0001, "501 BCE". In a wide view, round the edges to the nearest year.
+  const edge = (year: number) => (span >= 50 ? Math.round(year) : year);
+  rangeLabel.textContent = `${formatYear(edge(start))} – ${formatYear(edge(end))} · ${Math.round(span).toLocaleString('en')} years`;
   eraButtons.update(range);
   overview.update(range);
   statusLabel.textContent = `Min. significance ${minSignificance(span)} · Showing ${labels.length + bands.length} of ${events.length}`;
@@ -202,11 +284,24 @@ function resize(): void {
     [width, height],
   ];
   zoomBehavior.extent(bounds).translateExtent(bounds);
+  // The first time we know the width, start at the view the URL asked for.
+  if (initialRange) {
+    const { k, x } = transformForRange(initialRange, width);
+    transform = zoomIdentity.translate(x, 0).scale(k);
+    initialRange = null;
+  }
   // Re-apply the current transform so the new limits take effect, which also redraws.
   svg.call(zoomBehavior.transform, transform);
 }
 
 svg.call(zoomBehavior);
+
+// Start where the URL points, without animation, so the page doesn't flash from
+// "All" to the linked view. The range is applied in the first resize, when the
+// width is known.
+const initial = stateFromHash();
+let initialRange: TimeRange | null = initial.range;
+selectEvent(initial.event);
 
 // Keyboard (DESIGN.md §5): Esc clears the selection; + − ← → 0 zoom and pan.
 window.addEventListener('keydown', (ev) => {
