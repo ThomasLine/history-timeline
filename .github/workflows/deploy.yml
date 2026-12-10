@@ -1,0 +1,54 @@
+# Build the app and publish it on GitHub Pages on every push to main (decision 0011).
+# If a test, lint or format check fails, nothing is published.
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Also lets you start a deploy by hand from the Actions tab.
+  workflow_dispatch:
+
+# The deploy job needs to write to Pages and prove who it is; nothing else.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never run two deploys at once; a newer push replaces a waiting one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26
+          cache: npm
+
+      # `npm ci` installs exactly what package-lock.json lists.
+      - run: npm ci
+      - run: npm test
+      - run: npm run lint
+      - run: npx prettier --check .
+      - run: npm run build
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
