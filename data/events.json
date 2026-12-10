@@ -180,6 +180,24 @@
     "wikipedia": "Phoenician_alphabet"
   },
   {
+    "id": "zhou-dynasty",
+    "title": "Zhou dynasty",
+    "start": -1046,
+    "end": -256,
+    "precision": "year",
+    "significance": 3,
+    "category": "politics",
+    "summary": "China's longest dynasty. Confucius and Laozi teach in its later centuries, when the realm splits into warring states.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Zhou_dynasty"
+      }
+    ],
+    "wikidata": "Q35216",
+    "wikipedia": "Zhou_dynasty"
+  },
+  {
     "id": "founding-of-rome",
     "title": "Founding of Rome",
     "start": -753,
@@ -232,6 +250,24 @@
     ],
     "wikidata": "Q389688",
     "wikipedia": "Achaemenid_Empire"
+  },
+  {
+    "id": "roman-republic",
+    "title": "Roman Republic",
+    "start": -509,
+    "end": -27,
+    "precision": "year",
+    "significance": 3,
+    "category": "politics",
+    "summary": "Rome expels its kings and is ruled by elected magistrates and the Senate, while it conquers the Mediterranean.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Roman_Republic"
+      }
+    ],
+    "wikidata": "Q17167",
+    "wikipedia": "Roman_Republic"
   },
   {
     "id": "athenian-democracy",
@@ -288,6 +324,24 @@
     "wikipedia": "Battle_of_Marathon"
   },
   {
+    "id": "peloponnesian-war",
+    "title": "Peloponnesian War",
+    "start": -431,
+    "end": -404,
+    "precision": "year",
+    "significance": 3,
+    "category": "war",
+    "summary": "Athens and Sparta fight for mastery of Greece. Sparta wins, and Athens' golden age ends.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Peloponnesian_War"
+      }
+    ],
+    "wikidata": "Q33745",
+    "wikipedia": "Peloponnesian_War"
+  },
+  {
     "id": "trial-of-socrates",
     "title": "Trial and death of Socrates",
     "start": -399,
@@ -340,6 +394,24 @@
     ],
     "wikidata": "Q62943",
     "wikipedia": "Maurya_Empire"
+  },
+  {
+    "id": "seleucid-empire",
+    "title": "Seleucid Empire",
+    "start": -312,
+    "end": -63,
+    "precision": "year",
+    "significance": 2,
+    "category": "politics",
+    "summary": "One of the kingdoms carved from Alexander's empire, spreading Greek culture from Syria to Persia.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Seleucid_Empire"
+      }
+    ],
+    "wikidata": "Q93180",
+    "wikipedia": "Seleucid_Empire"
   },
   {
     "id": "qin-unifies-china",
@@ -486,6 +558,42 @@
     "wikipedia": "Edict_of_Milan"
   },
   {
+    "id": "gupta-empire",
+    "title": "Gupta Empire",
+    "start": 320,
+    "end": 550,
+    "precision": "year",
+    "significance": 3,
+    "category": "politics",
+    "summary": "India's classical age: the decimal number system with zero, Sanskrit literature and Hindu temple art.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Gupta_Empire"
+      }
+    ],
+    "wikidata": "Q11774",
+    "wikipedia": "Gupta_Empire"
+  },
+  {
+    "id": "byzantine-empire",
+    "title": "Byzantine Empire",
+    "start": 395,
+    "end": 1453,
+    "precision": "year",
+    "significance": 4,
+    "category": "politics",
+    "summary": "The eastern half of the Roman Empire lives on for a thousand years from Constantinople, preserving Greek learning.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Byzantine_Empire"
+      }
+    ],
+    "wikidata": "Q12544",
+    "wikipedia": "Byzantine_Empire"
+  },
+  {
     "id": "fall-of-western-rome",
     "title": "Fall of the Western Roman Empire",
     "start": 476.675,
@@ -610,6 +718,24 @@
     ],
     "wikidata": "Q7462",
     "wikipedia": "Song_dynasty"
+  },
+  {
+    "id": "holy-roman-empire",
+    "title": "Holy Roman Empire",
+    "start": 962,
+    "end": 1806,
+    "precision": "year",
+    "significance": 3,
+    "category": "politics",
+    "summary": "A loose union of German and central European states under an elected emperor, until Napoleon ends it.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Holy_Roman_Empire"
+      }
+    ],
+    "wikidata": "Q12548",
+    "wikipedia": "Holy_Roman_Empire"
   },
   {
     "id": "leif-erikson",
@@ -738,6 +864,60 @@
     "wikipedia": "Magna_Carta"
   },
   {
+    "id": "mali-empire",
+    "title": "Mali Empire",
+    "start": 1235,
+    "end": 1670,
+    "precision": "decade",
+    "significance": 3,
+    "category": "politics",
+    "summary": "A West African empire grown rich on gold and trade, with Timbuktu as a centre of Islamic learning.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Mali_Empire"
+      }
+    ],
+    "wikidata": "Q184536",
+    "wikipedia": "Mali_Empire"
+  },
+  {
+    "id": "yuan-dynasty",
+    "title": "Yuan dynasty",
+    "start": 1271,
+    "end": 1368,
+    "precision": "year",
+    "significance": 2,
+    "category": "politics",
+    "summary": "Kublai Khan's Mongol dynasty rules all of China; Marco Polo describes its court.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Yuan_dynasty"
+      }
+    ],
+    "wikidata": "Q7313",
+    "wikipedia": "Yuan_dynasty"
+  },
+  {
+    "id": "ottoman-empire",
+    "title": "Ottoman Empire",
+    "start": 1299,
+    "end": 1922,
+    "precision": "year",
+    "significance": 4,
+    "category": "politics",
+    "summary": "A Turkish state grows into an empire spanning three continents and lasts until after the First World War.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Ottoman_Empire"
+      }
+    ],
+    "wikidata": "Q12560",
+    "wikipedia": "Ottoman_Empire"
+  },
+  {
     "id": "mansa-musa-pilgrimage",
     "title": "Mansa Musa's pilgrimage to Mecca",
     "start": 1324,
@@ -772,6 +952,24 @@
     ],
     "wikidata": "Q13695",
     "wikipedia": "Tenochtitlan"
+  },
+  {
+    "id": "hundred-years-war",
+    "title": "Hundred Years' War",
+    "start": 1337,
+    "end": 1453,
+    "precision": "year",
+    "significance": 3,
+    "category": "war",
+    "summary": "England and France fight on and off for over a century; Joan of Arc helps turn the war for France.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Hundred_Years'_War"
+      }
+    ],
+    "wikidata": "Q12551",
+    "wikipedia": "Hundred_Years'_War"
   },
   {
     "id": "black-death",
@@ -1008,6 +1206,78 @@
     "wikipedia": "Thirty_Years'_War"
   },
   {
+    "id": "qing-dynasty",
+    "title": "Qing dynasty",
+    "start": 1636,
+    "end": 1912,
+    "precision": "year",
+    "significance": 3,
+    "category": "politics",
+    "summary": "China's last imperial dynasty, founded by the Manchus. It nearly doubles China's territory, then declines.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Qing_dynasty"
+      }
+    ],
+    "wikidata": "Q8733",
+    "wikipedia": "Qing_dynasty"
+  },
+  {
+    "id": "english-civil-war",
+    "title": "English Civil War",
+    "start": 1642,
+    "end": 1651,
+    "precision": "year",
+    "significance": 2,
+    "category": "war",
+    "summary": "Parliament fights the king. Charles I is executed and England briefly becomes a republic.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/English_Civil_War"
+      }
+    ],
+    "wikidata": "Q80330",
+    "wikipedia": "English_Civil_War"
+  },
+  {
+    "id": "russian-empire",
+    "title": "Russian Empire",
+    "start": 1721,
+    "end": 1917,
+    "precision": "year",
+    "significance": 3,
+    "category": "politics",
+    "summary": "Peter the Great proclaims an empire that stretches from the Baltic to the Pacific, until the revolution.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Russian_Empire"
+      }
+    ],
+    "wikidata": "Q34266",
+    "wikipedia": "Russian_Empire"
+  },
+  {
+    "id": "seven-years-war",
+    "title": "Seven Years' War",
+    "start": 1756,
+    "end": 1763,
+    "precision": "year",
+    "significance": 3,
+    "category": "war",
+    "summary": "Fought in Europe, North America and India. Britain wins and becomes the leading colonial power.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Seven_Years'_War"
+      }
+    ],
+    "wikidata": "Q33143",
+    "wikipedia": "Seven_Years'_War"
+  },
+  {
     "id": "industrial-revolution",
     "title": "Industrial Revolution",
     "start": 1760,
@@ -1224,6 +1494,60 @@
     "wikipedia": "October_Revolution"
   },
   {
+    "id": "soviet-union",
+    "title": "Soviet Union",
+    "start": 1922.996,
+    "end": 1991.985,
+    "precision": "day",
+    "significance": 4,
+    "category": "politics",
+    "summary": "The first communist state, a superpower for most of the 20th century, until it breaks into 15 countries.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Soviet_Union"
+      }
+    ],
+    "wikidata": "Q15180",
+    "wikipedia": "Soviet_Union"
+  },
+  {
+    "id": "great-depression",
+    "title": "Great Depression",
+    "start": 1929,
+    "end": 1939,
+    "precision": "year",
+    "significance": 4,
+    "category": "economy",
+    "summary": "After the Wall Street crash the world economy collapses; mass unemployment helps extremists to power.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Great_Depression"
+      }
+    ],
+    "wikidata": "Q8698",
+    "wikipedia": "Great_Depression"
+  },
+  {
+    "id": "nazi-germany",
+    "title": "Nazi Germany",
+    "start": 1933,
+    "end": 1945,
+    "precision": "year",
+    "significance": 3,
+    "category": "politics",
+    "summary": "Hitler's dictatorship starts the Second World War in Europe and murders six million Jews in the Holocaust.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Nazi_Germany"
+      }
+    ],
+    "wikidata": "Q7318",
+    "wikipedia": "Nazi_Germany"
+  },
+  {
     "id": "world-war-ii",
     "title": "Second World War",
     "start": 1939.667,
@@ -1314,6 +1638,24 @@
     "wikipedia": "Chinese_Communist_Revolution"
   },
   {
+    "id": "korean-war",
+    "title": "Korean War",
+    "start": 1950.481,
+    "end": 1953.568,
+    "precision": "day",
+    "significance": 3,
+    "category": "war",
+    "summary": "North Korea invades the South; the first hot war of the Cold War ends in a ceasefire that still divides Korea.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Korean_War"
+      }
+    ],
+    "wikidata": "Q8663",
+    "wikipedia": "Korean_War"
+  },
+  {
     "id": "sputnik",
     "title": "Sputnik",
     "start": 1957.758,
@@ -1366,6 +1708,24 @@
     ],
     "wikidata": "Q43653",
     "wikipedia": "Apollo_11"
+  },
+  {
+    "id": "aids-first-reported",
+    "title": "AIDS is first reported",
+    "start": 1981.426,
+    "end": null,
+    "precision": "day",
+    "significance": 3,
+    "category": "disaster",
+    "summary": "Doctors in the US describe a new immune disease. The HIV/AIDS pandemic has since killed over 40 million people.",
+    "sources": [
+      {
+        "name": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/HIV%2FAIDS"
+      }
+    ],
+    "wikidata": "Q12199",
+    "wikipedia": "HIV/AIDS"
   },
   {
     "id": "fall-of-berlin-wall",

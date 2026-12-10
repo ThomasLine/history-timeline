@@ -27,9 +27,12 @@ describe('dataset density', () => {
     expect(visibleIn(start, end).length).toBeGreaterThanOrEqual(min);
   });
 
-  it('never crowds an era view with more than 25 events', () => {
+  // Raised from 25 to 35 in M6: the Modern view (30 events, mostly periods in their own
+  // band rows) was checked in the browser and still reads well. Above ~35 the label rows
+  // start hiding events, so re-score before raising this again.
+  it('never crowds an era view with more than 35 events', () => {
     for (const [name, start, end] of ERAS) {
-      expect(visibleIn(start, end).length, name).toBeLessThanOrEqual(25);
+      expect(visibleIn(start, end).length, name).toBeLessThanOrEqual(35);
     }
   });
 

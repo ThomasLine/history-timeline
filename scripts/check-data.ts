@@ -14,11 +14,14 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { countWikipedias, createWikidataClient } from '../src/api/wikidata.ts';
 import { validateEvents } from '../src/timeline/events.ts';
 import { formatYear } from '../src/timeline/format.ts';
+import type { TimelineEvent } from '../src/timeline/types.ts';
 
 const FILE = 'data/events.json';
 const write = process.argv.includes('--write');
 
-const events = validateEvents(JSON.parse(readFileSync(FILE, 'utf8')));
+// Validated at the end, after missing Wikidata ids are filled in: new events don't have
+// one yet, and validateEvents requires it.
+const events = JSON.parse(readFileSync(FILE, 'utf8')) as TimelineEvent[];
 const client = createWikidataClient();
 
 const linked = events.filter((e) => e.wikipedia !== null);
@@ -72,6 +75,7 @@ for (const p of problems) console.log(`  - ${p}`);
 
 if (filled > 0) {
   if (write) {
+    validateEvents(events); // throws, and writes nothing, if anything else is wrong
     writeFileSync(FILE, JSON.stringify(events, null, 2) + '\n');
     console.log(
       `\nSaved ${filled} Wikidata ids to ${FILE}. Run "npm run format" before committing.`,

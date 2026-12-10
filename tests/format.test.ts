@@ -160,6 +160,7 @@ describe('formatEventDate', () => {
     'united-nations-founded': '24 October 1945',
     'india-pakistan-independence': '15 August 1947',
     'peoples-republic-of-china': '1 October 1949',
+    'aids-first-reported': '5 June 1981',
     'fall-of-berlin-wall': '9 November 1989',
   };
 

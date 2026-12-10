@@ -117,7 +117,8 @@ horizontal timeline always gets the full screen width:
 1. Hand-curate ~50 events (significance 4–5) to learn the history and test the design.
    Done in M5: 78 events, reviewed by the owner, scored with `docs/significance.md`.
 2. Then build a Wikidata script that proposes more events. The owner reviews them before
-   they are merged into `events.json`.
+   they are merged into `events.json`. Done in M6: `npm run data:suggest` and
+   `npm run data:check` (decision 0007); 20 suggestions accepted, 98 events in total.
 
 ## 8. Milestones
 
