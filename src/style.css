@@ -31,7 +31,7 @@ body {
 /* Header on top, the timeline fills the middle, the detail panel at the bottom. */
 body {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
   background: var(--bg);
   color: var(--ink);
   font: 16px/1.5 var(--font-ui);
@@ -196,6 +196,57 @@ h1 {
   stroke: var(--accent);
   stroke-width: 2;
   stroke-dasharray: 4 3;
+}
+
+/* --- Navigation strip: era shortcuts and the overview (DESIGN.md §5) --- */
+.nav {
+  display: grid;
+  gap: 8px;
+  padding: 10px 16px;
+  border-top: 1px solid rgb(32 40 43 / 0.25);
+}
+
+.eras {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  /* On a phone the buttons don't fit: scroll sideways instead of wrapping. */
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.eras-label {
+  flex: none;
+  margin-right: 4px;
+  color: var(--mute);
+  font-size: 14px;
+}
+
+.eras button {
+  flex: none;
+  height: 36px;
+  padding: 0 12px;
+  border: 1.5px solid rgb(32 40 43 / 0.35);
+  background: transparent;
+  color: var(--ink);
+  font: 15px var(--font-ui);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.eras button:hover {
+  border-color: var(--ink);
+}
+
+.eras button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.eras button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* --- Detail panel (DESIGN.md §5: at the bottom, so the timeline keeps its full width) --- */

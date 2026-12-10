@@ -14,6 +14,8 @@ import type { TimelineEvent } from './timeline/types.ts';
 import { easeInOut, interpolateRange, transformForRange, zoomRangeFor } from './timeline/zoom.ts';
 import { createWikipediaClient } from './api/wikipedia.ts';
 import { createDetailPanel } from './ui/panel.ts';
+import { createEraButtons } from './ui/eras.ts';
+import { ERAS } from './timeline/eras.ts';
 import './style.css';
 
 const events = validateEvents(rawEvents);
@@ -44,6 +46,10 @@ const panel = createDetailPanel(document.querySelector<HTMLElement>('#panel')!, 
   onZoomTo: zoomToEvent,
   onClose: () => selectEvent(null),
 });
+
+const eraButtons = createEraButtons(document.querySelector<HTMLElement>('#eras')!, ERAS, (era) =>
+  animateTo(era),
+);
 
 function selectEvent(event: TimelineEvent | null): void {
   if (event === selected) return;
@@ -141,6 +147,7 @@ function draw(): void {
 
   const span = end - start;
   rangeLabel.textContent = `${formatYear(start)} – ${formatYear(end)} · ${Math.round(span).toLocaleString('en')} years`;
+  eraButtons.update(range);
   statusLabel.textContent = `Min. significance ${minSignificance(span)} · Showing ${labels.length + bands.length} of ${events.length}`;
 }
 
